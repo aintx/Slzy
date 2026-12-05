@@ -20,7 +20,6 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;c
 body.fine,body.fine *{cursor:none!important}
 em{font-style:normal}
 
-/* intro */
 #intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s ease,visibility .7s}
 #intro.gone{opacity:0;visibility:hidden}
 #intro .logo{font-size:clamp(90px,24vw,200px);animation:pulse 2.4s ease-in-out infinite}
@@ -29,7 +28,6 @@ em{font-style:normal}
 @keyframes pulse{50%{opacity:.55}}@keyframes blink{50%{opacity:.25}}
 .logo{font:clamp(100px,22vw,210px)/1 "UnifrakturMaguntia",serif;letter-spacing:.01em;color:var(--text);user-select:none}
 
-/* nav */
 nav{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;padding:5px;width:max-content;max-width:calc(100vw - 20px);background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px}
 #links{display:flex;gap:4px;overflow-x:auto;min-width:0;scrollbar-width:none}#links::-webkit-scrollbar{display:none}
 .nav{flex:none;font-size:12px;letter-spacing:.1em;color:var(--muted);padding:9px 20px;border-radius:999px;transition:.2s;background:none;border:0;white-space:nowrap}
@@ -39,7 +37,6 @@ nav{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transf
 #page-transition{position:fixed;inset:0;background:var(--bg);z-index:25;pointer-events:none;opacity:0;transition:opacity .22s}
 #page-transition.on{opacity:1}
 
-/* settings and account popover */
 .pop{position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:31;width:min(330px,calc(100vw - 24px));max-height:calc(100dvh - 96px);overflow-y:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:popin .2s ease}
 @keyframes popin{from{opacity:0;transform:translate(-50%,-8px)}}
 .label{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--dim);margin:2px 0 10px}
@@ -63,7 +60,6 @@ nav{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transf
 .song small,.dim{color:var(--dim)}.song small{display:block;font-size:10px}
 .pop input[type=range]{accent-color:var(--acc)}
 
-/* pages */
 .page{position:relative;z-index:2;display:none;flex-direction:column;min-height:100vh}
 .page.on{display:flex;animation:fade .5s cubic-bezier(.2,.7,.2,1)}
 @keyframes fade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
@@ -77,7 +73,6 @@ h2{display:flex;align-items:center;gap:12px;margin:28px 0 14px;font-size:13px;fo
 h2:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 
-/* buttons */
 .btn{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:13px;padding:12px 28px;border-radius:999px;background:#eee;color:#0a0a0a;border:1px solid #eee;transition:.18s}
 .btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,255,255,.14)}
 .btn.ghost{background:rgba(0,0,0,.45);color:#d2d2d2;border-color:var(--line)}
@@ -89,7 +84,6 @@ h2:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--lin
 :root[data-theme=light] .btn.ghost:hover{border-color:#000;color:#000;background:#fff}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 
-/* home */
 .logo-container{flex:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 22px 60px}
 .logo-container .logo{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
 .home-tag{font-size:clamp(14px,2.4vw,20px);letter-spacing:.22em;margin-top:18px;min-height:1.6em}
@@ -99,7 +93,6 @@ h2:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--lin
 .banner{display:block;width:100%;border-radius:14px;border:1px solid var(--line);margin-top:14px}.banner.wide{aspect-ratio:1920/420;object-fit:cover}
 .home-banners{width:100%;max-width:1060px;margin:0 auto;padding:0 22px 80px}
 
-/* affiliations */
 .aff-h{font-size:clamp(36px,7.4vw,120px);white-space:normal}
 .ticker{overflow:hidden;margin:clamp(18px,4vh,38px) calc(-1 * clamp(16px,2.4vw,36px));-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .ticker-track{display:flex;width:max-content;animation:scrollx 34s linear infinite}
@@ -121,7 +114,6 @@ h2:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--lin
 .door-mark{position:absolute;right:14px;bottom:4px;z-index:-1;font:800 clamp(30px,4.4vw,58px)/1 "Syne","Archivo Black","Arial Black",sans-serif;color:rgba(255,255,255,.1);white-space:nowrap;max-width:90%;overflow:hidden;pointer-events:none}
 .aff-hint{margin-top:16px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 
-/* cards: archive, profile, dashboard tiles */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 #arc{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .card,.box{border:1px solid var(--line);border-radius:14px;background:var(--card);backdrop-filter:blur(8px)}
@@ -139,7 +131,6 @@ a.card:hover,button.card:hover{border-color:var(--acc);transform:translateY(-3px
 .socials{justify-content:center;margin:10px 0}
 .socials .btn{padding:5px 12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 
-/* dialog */
 dialog{margin:auto;width:min(440px,calc(100vw - 20px));max-height:90vh;background:var(--cs);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
 .field{display:block;margin:12px 0;color:var(--dim);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
@@ -157,14 +148,12 @@ select option{background:var(--cs);color:var(--text)}
 #dash-root .seg{margin-bottom:24px;width:max-content}
 #dash-root .head .label{margin:8px 0 0}
 
-/* toast, announcement */
 #announce{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:29;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 24px));padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--navbg);backdrop-filter:blur(14px);font-size:12px;line-height:1.5}
 #announce button{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font-size:11px}
 #announce button:hover{color:var(--text);border-color:var(--acc)}
 #toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);z-index:65;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--cs);color:var(--text);font-size:12px;opacity:0;visibility:hidden;transition:.2s;pointer-events:none}
 #toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
-/* scroll rail */
 .srail{position:fixed;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;width:34px;padding:10px 0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;touch-action:none;user-select:none}
 .srail.on{opacity:1;visibility:visible}
 .srail-top{display:grid;place-items:center;width:28px;height:28px;margin-bottom:22px;background:none;border:0;color:var(--muted);border-radius:8px;transition:color .2s,background .2s}
@@ -176,7 +165,6 @@ select option{background:var(--cs);color:var(--text)}
 .srail-ticks i.h1{width:22px;background:var(--muted);opacity:.95}.srail-ticks i.h0{width:26px;background:var(--text);opacity:1}
 @media(max-width:560px){.srail{right:2px;width:28px}.srail-ticks i{width:11px}.srail-ticks i.n1{width:15px}.srail-ticks i.n2{width:13px}.srail-ticks i.a{width:22px}}
 
-/* ============ SLZY: cards of fame ============ */
 .cof{flex:1;width:100%;max-width:1560px;margin:0 auto;padding:100px clamp(16px,2.4vw,36px) 40px;display:flex;flex-direction:column;justify-content:center}
 .cof-eyebrow{display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
 .cof-eyebrow:after{content:'';width:46px;height:1px;background:var(--dim)}
@@ -226,7 +214,6 @@ select option{background:var(--cs);color:var(--text)}
 .deck-empty{padding:34px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.08em;width:100%}
 @media(max-width:560px){.cof-bar{flex-wrap:wrap}.pc-name b{font-size:9px}}
 
-/* star cursor */
 .cur{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:9999;pointer-events:none;will-change:transform}
 .cur svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .35s cubic-bezier(.3,.8,.25,1);filter:drop-shadow(0 0 3px rgba(255,255,255,.3));animation:glint 3s ease-in-out infinite}
 .cur path{fill:#fff;stroke:rgba(0,0,0,.7);stroke-width:.9;stroke-linejoin:round;transform-box:view-box;transform-origin:50% 50%;animation:curspin 3.2s ease-in-out infinite}
@@ -240,7 +227,6 @@ select option{background:var(--cs);color:var(--text)}
 .pulse{position:fixed;z-index:9998;pointer-events:none;border:1px solid var(--text);border-radius:50%;width:10px;height:10px;margin:-5px 0 0 -5px;animation:ring .42s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes ring{to{transform:scale(7);opacity:0}}
 
-/* scrollbars follow the theme */
 *{scrollbar-width:thin;scrollbar-color:var(--dim) transparent}
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
@@ -332,14 +318,13 @@ select option{background:var(--cs);color:var(--text)}
 <div id="toast" role="status"></div>
 <script>
 const CLIENT_ID = '1358624297538814044';
-const OWNER_IDS = ['1524068719297429586']; // full ownership, shown under above all
+const OWNER_IDS = ['1524068719297429586'];
 const INVITE = 'https://discord.gg/KUhGy2y4uB';
 const LABEL = { owner: '$$$', above: 'above all', respected: 'respected', slzy: 'slzy', pending: 'guest' };
 const SOCIALS = ['discord', 'instagram', 'tiktok', 'facebook', 'x', 'youtube', 'spotify', 'website'];
 const KEY = 'slzy-data';
 const $ = s => document.querySelector(s);
 
-// ---------- storage (this browser only) ----------
 const read = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 let db = read(KEY, { users: [], me: null, settings: {} });
@@ -349,7 +334,6 @@ const save = () => { if (!write(KEY, db)) toast('Browser storage is full or bloc
 const prefs = { music: true, volume: 70, sfx: true, theme: 'dark', track: 0, ...read('slzy-prefs', {}) };
 const savePrefs = () => write('slzy-prefs', prefs);
 
-// uploaded videos, images and songs are too big for localStorage, so they go in IndexedDB
 const idb = new Promise((ok, no) => { const r = indexedDB.open('slzy-files', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 idb.catch(() => {});
 async function files(mode, fn) {
@@ -363,7 +347,6 @@ async function fileUrl(id) {
 }
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
-// ---------- helpers ----------
 function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; }
 const btn = (text, onclick, cls = 'btn') => el('button', { type: 'button', className: cls, textContent: text, onclick: run(onclick) });
 function run(fn) { return async e => { try { await fn(e); } catch (err) { toast(err.message); } }; }
@@ -402,7 +385,6 @@ function shrink(file, max) {
   });
 }
 
-// ---------- server API (Vercel functions + Redis): this is what every visitor shares ----------
 const ERR = { invalid_or_expired_login: 'Your sign in expired. Sign in with Discord again.', admins_only: 'No access.', owners_only: 'Only owners can do that.',
   is_owner: 'That member is an owner.', bad_id: 'That Discord ID is not valid.', bad_role: 'Unknown role.', bad_image: 'That image is too big or not supported.',
   bad_link: 'That link is not valid. Use an https link ending in .mp3', bad_invite: 'Use a full https link.', bad_name: 'Add a name.', bad_audio: 'Use an mp3/m4a/ogg/wav file under 12 MB.',
@@ -443,7 +425,7 @@ async function loadRemote() {
       const keepMine = mine && !remote.some(u => u.id === mine.id) ? [mine] : [];
       const old = new Map(db.users.map(u => [u.id, u]));
       db.users = [...remote.map(u => { const o = old.get(u.id); if (!o) return u;
-        // keep what the Discord lookup filled in for members who never signed in themselves
+
         return { ...u, avatar: u.avatar || o.avatar, banner: u.banner || o.banner, username: u.username === u.discordId && o.username ? o.username : u.username, name: u.name === 'New member' && o.name ? o.name : u.name }; }), ...keepMine];
     }
     if (sg.status === 'fulfilled') db.songs = sg.value.songs.map(x => ({ id: x.id, title: x.title, seconds: x.d, url: x.kind === 'link' ? x.url : '/api/songs?audio=' + x.id }));
@@ -455,7 +437,6 @@ async function loadRemote() {
 setInterval(() => { if (!document.hidden) loadRemote(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) loadRemote(); });
 
-// ---------- Discord sign in ----------
 const redirectUri = () => location.origin + location.pathname;
 function signIn() {
   if (!location.protocol.startsWith('http')) return modal(el('div', { className: 'label', textContent: 'Discord sign in' }),
@@ -485,7 +466,6 @@ async function finishSignIn() {
   try { await api('profile', { action: 'sync' }); } catch (e) { toast(e.message); }
 }
 
-// ---------- members and profile ----------
 function showProfile(u) {
   modal(el('div', { className: 'card' }, cover(u), avatar(u), el('b', { className: 'name', textContent: u.name }),
     el('div', { className: 'dim', textContent: '@' + u.username + ' · ' + LABEL[u.role] }), el('p', { textContent: u.bio }),
@@ -509,7 +489,6 @@ function editProfile() {
     })));
 }
 
-// ---------- archive ----------
 function uploadDialog() {
   let type = 'image';
   const input = el('input', { type: 'file', accept: 'image/*', hidden: true });
@@ -534,7 +513,7 @@ function uploadDialog() {
       if (busy) return; busy = true;
       try {
         const id = newId();
-        // GIFs are kept as they are so they stay animated
+
         const blob = type === 'image' && file.type !== 'image/gif' ? await (await fetch(await shrink(file, 1600))).blob() : file;
         await files('readwrite', s => s.put(blob, id));
         db.archive.unshift({ id, type, title: title.input.value.trim(), by: db.me, date: new Date().toLocaleDateString() });
@@ -558,7 +537,6 @@ function archiveCard(a) {
       member() && (isAdmin() || a.by === db.me) && btn('✕', () => removeEntry(a), 'btn ghost')));
 }
 
-// ---------- dashboard ----------
 const TABS = ['Overview', 'Affiliations', 'Songs', 'Members', 'Archive', 'Site'];
 let tab = 'Overview';
 const box = (...kids) => el('div', { className: 'box' }, ...kids);
@@ -645,7 +623,6 @@ function renderDashboard() {
     ...panels[tab]());
 }
 
-// ---------- music, sound effects, settings and account menus ----------
 const audio = new Audio(); let playing = '', ctx;
 async function play() {
   const song = db.songs[prefs.track] || db.songs[0];
@@ -692,7 +669,6 @@ function popover(which) {
   }
 }
 
-// ---------- page ----------
 function applyTheme() {
   document.documentElement.dataset.theme = prefs.theme;
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = prefs.theme === 'light' ? '#e9ecef' : '#050505';
@@ -724,7 +700,7 @@ function render() {
   $('#announce span').textContent = db.settings.announce;
   route();
 }
-// ---------- background: digit grid that lights up near the pointer ----------
+
 const bgDraw = (() => {
   const cv = $('#bg'), g = cv.getContext('2d');
   const CELL = 24, CH = '0123456789x';
@@ -774,13 +750,13 @@ addEventListener('hashchange', () => {
   const t = $('#page-transition'); t.classList.add('on');
   setTimeout(() => { route(); scrollTo(0, 0); t.classList.remove('on'); }, entered ? 220 : 0);
 });
-// ---------- star cursor (mouse only) ----------
+
 if (matchMedia('(pointer: fine)').matches) {
   const STAR = '<svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0-12C2-5 5-2 12 0 5 2 2 5 0 12-2 5-5 2-12 0-5-2-2-5 0-12Z"/></svg>';
   const cur = el('div', { className: 'cur', innerHTML: STAR });
   cur.style.opacity = 0; document.body.append(cur); document.body.classList.add('fine');
   const HIT = 'a,button,input,textarea,select,label,summary,[role=button],.pc';
-  // an open <dialog> sits above everything, so the star has to live inside it
+
   const host = () => { const d = $('dialog'); return d.open ? d : document.body; };
   addEventListener('pointermove', e => {
     const h = host(); if (cur.parentNode !== h) h.append(cur);
@@ -796,7 +772,7 @@ if (matchMedia('(pointer: fine)').matches) {
   addEventListener('pointercancel', () => cur.classList.remove('down'));
   document.addEventListener('mouseleave', () => cur.style.opacity = 0);
 }
-// ---------- slzy: cards of fame ----------
+
 let entered = false;
 const $$ = s => [...document.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -806,7 +782,6 @@ const ROLE_RANK = { owner: 0, above: 1, respected: 2, slzy: 3, pending: 4 };
 const LOW = ['Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'], SUITS = ['♦', '♠', '♥', '♣'];
 const deckState = { order: [], up: new Set(), sel: '', busy: false, dirty: false, shuffled: false };
 
-// short paper "flick" sound for flips and the shuffle
 function flick(v = 1) {
   if (!prefs.sfx) return;
   try {
@@ -819,7 +794,6 @@ function flick(v = 1) {
   } catch {}
 }
 
-// the order of members; keeps the role order until the first shuffle
 function deckUsers() {
   const list = db.users.filter(u => u.role in ROLE_RANK).sort((a, b) => ROLE_RANK[a.role] - ROLE_RANK[b.role]);
   const byId = new Map(list.map(u => [u.id, u]));
@@ -884,7 +858,6 @@ function flipAll() {
   cards.forEach((c, i) => setTimeout(() => { setUp(c, goUp); flick(.5); }, i * 55));
 }
 
-// the shuffle: flip face down, gather the cards into one pile, riffle twice, then deal them back out
 async function shuffleDeck() {
   const deck = $('#deck'); if (deckState.busy) return;
   const cards = $$('#deck .pc');
@@ -894,7 +867,7 @@ async function shuffleDeck() {
   try {
     const wasUp = cards.some(c => c.classList.contains('up'));
     cards.forEach(c => { setUp(c, false); c.classList.remove('sel'); }); deckState.sel = '';
-    // the new order: random, and never the same as before
+
     const before = cards.map(c => c.dataset.id), next = before.slice();
     for (let i = next.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [next[i], next[j]] = [next[j], next[i]]; }
     if (next.every((id, i) => id === before[i])) next.push(next.shift());
@@ -912,10 +885,8 @@ async function shuffleDeck() {
       cur[i] = to; anims.push(a); return a.finished;
     };
 
-    // 1. gather everything into one pile
     await Promise.all(cards.map((c, i) => { c.style.zIndex = i + 1; return go(i, T(i, rnd(-3, 3), rnd(-3, 3), rnd(-5, 5)), 460, i * 16); }));
 
-    // 2. riffle: cut the pile in two, then let the halves interleave
     let stack = cards.map((_, i) => i);
     for (let pass = 0; pass < 2; pass++) {
       const half = stack.length >> 1, A = stack.slice(0, half), B = stack.slice(half), reach = R[0].width * .85;
@@ -932,7 +903,6 @@ async function shuffleDeck() {
       stack = merged; await sleep(80);
     }
 
-    // 3. deal them back out in the new order
     anims.splice(0).forEach(a => a.cancel());
     next.forEach(id => deck.append(byId.get(id)));
     cards.forEach(c => c.style.zIndex = '');
@@ -964,7 +934,6 @@ $('#deck').addEventListener('keydown', e => {
 $('#flip-all').onclick = flipAll;
 $('#shuffle').onclick = run(shuffleDeck);
 
-// ---------- scroll rail ----------
 (() => {
   const rail = $('#srail'), box = $('#srail-ticks'), top = $('#srail-top'), N = 24, ticks = [];
   let hov = -1, drag = false;
@@ -991,7 +960,6 @@ $('#shuffle').onclick = run(shuffleDeck);
   setInterval(paintRail, 600); paintRail();
 })();
 
-// ---------- intro: click to enter ----------
 const intro = $('#intro');
 function enter() {
   if (entered) return; entered = true;
@@ -1001,8 +969,7 @@ function enter() {
 intro.addEventListener('pointerdown', enter);
 addEventListener('keydown', e => { if (!entered && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); enter(); } });
 
-// ---------- affiliations ----------
-const invites = {};   // invite code -> Discord invite data (or null while loading / unavailable)
+const invites = {};
 const inviteCode = url => (/(?:discord\.gg|discord(?:app)?\.com\/invite)\/([\w-]+)/i.exec(url || '') || [])[1];
 async function loadInvite(code) {
   if (code in invites) return;
@@ -1037,9 +1004,6 @@ function renderAffil() {
   if (!list.length) $('#server-list').append(el('p', { className: 'dim', textContent: 'No affiliations yet.' }));
 }
 
-// ---------- Discord profiles for added members ----------
-// A member added by Discord ID gets their name, @username, avatar and banner filled in automatically.
-// Nothing here needs Lanyard. If every lookup fails, the card shows Discord's default avatar for that ID.
 const validId = id => /^\d{17,20}$/.test(id || '');
 function defaultAvatar(id) { try { return `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(id) >> 22n) % 6n)}.png`; } catch { return ''; } }
 const pic = u => u?.avatar || (validId(u?.discordId) ? defaultAvatar(u.discordId) : '');
@@ -1062,7 +1026,7 @@ async function syncDiscord(u) {
   synced.add(u.id);
   const p = await discordProfile(u.discordId); if (!p) return;
   let changed = false; const set = (k, v) => { if (v && u[k] !== v) { u[k] = v; changed = true; } };
-  // only fill what the member (or an admin) has not set by hand
+
   if (!u.name || u.name === 'New member' || u.autoName) { set('name', p.name); u.autoName = true; }
   if (!u.username || u.username === u.discordId || u.autoName) set('username', p.username);
   if (!u.avatar || u.autoAvatar) { set('avatar', p.avatar); if (p.avatar) u.autoAvatar = true; }
