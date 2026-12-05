@@ -345,11 +345,6 @@ async function fileUrl(id) {
   if (!urls[id]) { const blob = await files('readonly', s => s.get(id)); if (blob) urls[id] = URL.createObjectURL(blob); }
   return urls[id] || '';
 }
-const b64 = u8 => { let t = ''; for (let i = 0; i < u8.length; i += 0x8000) t += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(t); };
-async function fit(file, limit = 580000) {
-  for (const [m, q] of [[1600, .85], [1400, .75], [1100, .7], [800, .62], [600, .55]]) { const d = await shrink(file, m, q); if (d.length <= limit) return d; }
-  throw new Error('That image is too big. Try a smaller one.');
-}
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; }
@@ -379,12 +374,12 @@ function field(label, props, tag = 'input') {
 }
 function modal(...nodes) { const d = $('dialog'); document.body.append($('#toast')); d.replaceChildren(...nodes); if (!d.open) d.showModal(); }
 const close = () => $('dialog').close();
-function shrink(file, max, q = .85) {
+function shrink(file, max) {
   return new Promise((ok, no) => {
     const img = new Image(), src = URL.createObjectURL(file);
     img.onload = () => {
       const k = Math.min(1, max / Math.max(img.width, img.height)), c = el('canvas', { width: img.width * k, height: img.height * k });
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(src); ok(c.toDataURL('image/jpeg', q));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(src); ok(c.toDataURL('image/jpeg', .85));
     };
     img.onerror = () => no(new Error('That file is not an image.')); img.src = src;
   });
@@ -392,7 +387,7 @@ function shrink(file, max, q = .85) {
 
 const ERR = { invalid_or_expired_login: 'Your sign in expired. Sign in with Discord again.', bad_request: 'Sign out and sign in with Discord again, then retry.', admins_only: 'No access.', owners_only: 'Only owners can do that.',
   is_owner: 'That member is an owner.', bad_id: 'That Discord ID is not valid.', bad_role: 'Unknown role.', bad_image: 'That image is too big or not supported.',
-  bad_link: 'That link is not valid. Use an https link ending in .mp3', bad_invite: 'Use a full https link.', bad_name: 'Add a name.', bad_audio: 'Use an mp3/m4a/ogg/wav file under 12 MB.', limit_reached: 'You can only have 2 uploads. Delete one first.', not_allowed: 'Only members can upload.', bad_video: 'Video must be mp4, webm or mov under 4 MB.', not_yours: 'That is not your upload.', bad_chunk: 'Upload failed. Try again.', missing_chunks: 'Upload failed. Try again.', not_found: 'Not found.', archive_full: 'The archive is full.', songs_full: 'Too many songs.', servers_full: 'Too many affiliations.', bad_type: 'Unknown type.',
+  bad_link: 'That link is not valid. Use an https link ending in .mp3', bad_invite: 'Use a full https link.', bad_name: 'Add a name.', bad_audio: 'Use an mp3/m4a/ogg/wav file under 12 MB.',
   storage_not_configured: 'The database is not connected yet.', member_list_full: 'The member list is full.', server_error: 'Server error. Try again.' };
 const token = () => { const t = read('slzy-tok', null); return t && t.exp > Date.now() ? t.t : ''; };
 async function api(name, payload) {
@@ -422,9 +417,9 @@ let loadingRemote;
 async function loadRemote() {
   if (loadingRemote) return loadingRemote;
   return loadingRemote = (async () => {
-    const before = JSON.stringify([db.users, db.songs, db.settings, db.archive]);
-    const [pf, sg, sv, st, ar] = await Promise.allSettled([getJson('/api/profile'), getJson('/api/songs'), getJson('/api/servers'), getJson('/api/dashboard'), getJson('/api/archive')]);
-    const bad = [pf, sg, sv, st, ar].find(x => x.status === 'rejected');
+    const before = JSON.stringify([db.users, db.songs, db.settings]);
+    const [pf, sg, sv, st] = await Promise.allSettled([getJson('/api/profile'), getJson('/api/songs'), getJson('/api/servers'), getJson('/api/dashboard')]);
+    const bad = [pf, sg, sv, st].find(x => x.status === 'rejected');
     if (bad && !reported) { reported = true; console.warn('slzy server:', bad.reason); toast('Server problem: ' + (bad.reason?.message || bad.reason)); }
     if (pf.status === 'fulfilled') {
       const remote = pf.value.profiles.map(fromProfile), mine = me();
@@ -435,18 +430,9 @@ async function loadRemote() {
         return { ...u, avatar: u.avatar || o.avatar, banner: u.banner || o.banner, username: u.username === u.discordId && o.username ? o.username : u.username, name: u.name === 'New member' && o.name ? o.name : u.name }; }), ...keepMine];
     }
     if (sg.status === 'fulfilled') db.songs = sg.value.songs.map(x => ({ id: x.id, title: x.title, seconds: x.d, url: x.kind === 'link' ? x.url : '/api/songs?audio=' + x.id }));
-    if (sg.status === 'fulfilled' && prefs.track >= db.songs.length) prefs.track = 0;
-    if (sv.status === 'fulfilled' && sv.value.configured) {
-      if (!db.localServers && db.settings.servers.some(x => !x.id)) db.localServers = db.settings.servers.filter(x => !x.id);
-      db.settings.servers = sv.value.servers.map(x => ({ id: x.id, name: x.name, url: x.link, icon: x.icon, banner: x.banner }));
-    }
-    if (ar.status === 'fulfilled') {
-      if (!db.localArchive && db.archive.some(a => !a.remote)) db.localArchive = db.archive.filter(a => !a.remote);
-      db.archive = ar.value.items.map(x => ({ id: x.id, remote: 1, type: x.type, kind: x.kind, yt: x.yt, url: x.url, title: x.title, by: 'd' + x.uid, date: new Date(x.ts).toLocaleDateString() }));
-    }
+    if (sv.status === 'fulfilled' && sv.value.configured) db.settings.servers = sv.value.servers.map(x => ({ id: x.id, name: x.name, url: x.link }));
     if (st.status === 'fulfilled') { db.settings.tagline = st.value.tagline || 'all about sleezy.'; db.settings.announce = st.value.announcement || ''; }
-    if (JSON.stringify([db.users, db.songs, db.settings, db.archive]) !== before) { save(); render(); }
-    autoplay();
+    if (JSON.stringify([db.users, db.songs, db.settings]) !== before) { save(); render(); }
   })().finally(() => { loadingRemote = null; });
 }
 setInterval(() => { if (!document.hidden) loadRemote(); }, 30000);
@@ -504,64 +490,51 @@ function editProfile() {
     })));
 }
 
-async function uploadVideo(file, title) {
-  need(['video/mp4', 'video/webm', 'video/quicktime'].includes(file.type), 'Use an mp4, webm or mov video.');
-  need(file.size <= 4e6, 'Video must be under 4 MB. For bigger videos paste a YouTube or .mp4 link.');
-  const cs = 375000, n = Math.ceil(file.size / cs), buf = new Uint8Array(await file.arrayBuffer());
-  const c = await api('archive', { action: 'arch_create', type: 'video', title, size: file.size, chunks: n, mime: file.type });
-  for (let i = 0; i < n; i++) { toast('Uploading ' + (i + 1) + '/' + n); await api('archive', { action: 'arch_chunk', id: c.id, i, data: b64(buf.subarray(i * cs, (i + 1) * cs)) }); }
-  await api('archive', { action: 'arch_finish', id: c.id });
-}
 function uploadDialog() {
   let type = 'image';
   const input = el('input', { type: 'file', accept: 'image/*', hidden: true });
   const pick = btn('CHOOSE IMAGE', () => input.click(), 'btn ghost');
   const chosen = el('span', { className: 'dim' });
-  const note = el('p', { className: 'dim', textContent: 'Images are resized automatically. Everyone can see your upload.', style: 'text-align:right;margin-top:10px;font-size:11px' });
-  const vlink = field('or a video link (YouTube or .mp4)', { type: 'url' });
-  vlink.hidden = true;
+  const note = el('p', { className: 'dim', textContent: 'Images are resized automatically.', style: 'text-align:right;margin-top:10px;font-size:11px' });
   const seg = el('div', { className: 'seg' });
   for (const t of ['image', 'video']) seg.append(btn(t[0].toUpperCase() + t.slice(1), () => {
-    type = t; input.value = ''; chosen.textContent = ''; input.accept = t + '/*'; pick.textContent = 'CHOOSE ' + t.toUpperCase(); vlink.hidden = t === 'image';
-    note.textContent = t === 'image' ? 'Images are resized automatically. Everyone can see your upload.' : 'Videos up to 4 MB, or paste a YouTube or .mp4 link.';
+    type = t; input.value = ''; chosen.textContent = ''; input.accept = t + '/*'; pick.textContent = 'CHOOSE ' + t.toUpperCase();
+    note.textContent = t === 'image' ? 'Images are resized automatically.' : 'Videos up to 50 MB.';
     [...seg.children].forEach(b => b.classList.toggle('on', b.textContent.toLowerCase() === t));
   }, 'nav' + (t === type ? ' on' : '')));
   input.onchange = () => chosen.textContent = input.files[0]?.name || '';
   const title = field('Title (optional)', { maxLength: 60 });
   let busy = false;
   modal(el('div', { className: 'label', textContent: 'Upload to archive' }), seg, el('div', { className: 'label', textContent: 'File' }),
-    el('div', { className: 'row' }, pick, input, chosen), vlink, title,
+    el('div', { className: 'row' }, pick, input, chosen), title,
     el('div', { className: 'row end' }, btn('Cancel', close, 'btn ghost'), btn('Upload', async () => {
+      const file = input.files[0];
+      need(file, 'Choose a file first.'); need(file.type.startsWith(type + '/'), 'That is not a ' + type + ' file.');
+      need(type === 'image' || file.size <= 50e6, 'Video must be under 50 MB.');
       if (busy) return; busy = true;
       try {
-        const t = title.input.value.trim(), f = input.files[0];
-        if (type === 'image') {
-          need(f, 'Choose a file first.'); need(f.type.startsWith('image/'), 'That is not an image.');
-          await api('archive', { action: 'arch_create', type: 'image', title: t, data: await fit(f) });
-        } else if (vlink.input.value.trim()) {
-          await api('archive', { action: 'arch_create', type: 'video', title: t, link: link(vlink.input.value) });
-        } else {
-          need(f, 'Choose a video or paste a link.');
-          await uploadVideo(f, t);
-        }
-        await loadRemote(); close(); render(); toast('Uploaded');
+        const id = newId();
+
+        const blob = type === 'image' && file.type !== 'image/gif' ? await (await fetch(await shrink(file, 1600))).blob() : file;
+        await files('readwrite', s => s.put(blob, id));
+        db.archive.unshift({ id, type, title: title.input.value.trim(), by: db.me, date: new Date().toLocaleDateString() });
+        save(); close(); render(); toast('Uploaded');
       } finally { busy = false; }
     })), note);
 }
 async function removeEntry(a) {
   if (!confirm('Delete this upload?')) return;
-  await api('archive', { action: 'arch_delete', id: a.id });
-  await loadRemote(); render(); if (location.hash === '#dashboard') renderDashboard();
+  db.archive = db.archive.filter(x => x.id !== a.id); save();
+  if (a.type) await files('readwrite', s => s.delete(a.id));
+  render();
 }
 function archiveCard(a) {
   const by = db.users.find(u => u.id === a.by);
-  let media = null;
-  if (a.kind === 'yt') media = el('a', { href: 'https://www.youtube.com/watch?v=' + a.yt, target: '_blank', rel: 'noopener noreferrer' }, el('img', { className: 'media', alt: a.title || 'video', src: 'https://i.ytimg.com/vi/' + a.yt + '/hqdefault.jpg' }));
-  else if (a.type === 'video') media = el('video', { className: 'media', controls: true, preload: 'metadata', src: a.kind === 'link' ? a.url : '/api/archive?media=' + a.id });
-  else if (a.type === 'image') media = el('img', { className: 'media', alt: a.title || 'archive image', src: '/api/archive?media=' + a.id });
-  return el('div', { className: 'card' }, media,
+  const media = a.type === 'video' ? el('video', { className: 'media', controls: true, preload: 'metadata' }) : el('img', { className: 'media', alt: a.title || 'archive image' });
+  if (a.type) fileUrl(a.id).then(src => { if (src) media.src = src; }).catch(() => {}); else if (a.image) media.src = a.image;
+  return el('div', { className: 'card' }, (a.type || a.image) && media,
     el('div', { className: 'meta' }, avatar(by, true), el('span', {}, el('b', { className: 'name', textContent: a.title || by?.name || 'untitled' }),
-      el('small', { className: 'dim', textContent: a.date || '' })),
+      el('small', { className: 'dim', textContent: a.text || a.date || '' })),
       member() && (isAdmin() || a.by === db.me) && btn('✕', () => removeEntry(a), 'btn ghost')));
 }
 
@@ -579,28 +552,13 @@ const panels = {
   Overview: () => [heading('Overview'), el('div', { className: 'grid' }, ...[['members', listed().length], ['waiting to be added', db.users.length - listed().length],
     ['archive uploads', db.archive.length], ['songs', db.songs.length], ['affiliations', db.settings.servers.length]].map(([l, n]) => box(el('h1', { textContent: n }), el('div', { className: 'label', textContent: l }))))],
   Affiliations: () => {
-    const name = field('Name', { maxLength: 40 }), url = field('Invite / link (https)', { type: 'url' });
-    const icon = field('Icon image (optional)', { type: 'file', accept: 'image/*' }), iconLink = field('or icon link', { type: 'url' });
-    const banner = field('Banner image (optional)', { type: 'file', accept: 'image/*' }), bannerLink = field('or banner link', { type: 'url' });
-    const art = async (f, l, max) => f.input.files[0] ? await shrink(f.input.files[0], max, .75) : link(l.input.value);
-    const local = db.localServers?.length ? db.localServers : db.settings.servers.filter(s => !s.id);
-    return [heading('Affiliations'),
-      local.length && box(el('p', { className: 'dim', textContent: local.length + ' affiliation(s) only exist in this browser: ' + local.map(s => s.name).join(', ') + '. Visitors cannot see them yet.' }),
-        btn('Upload them to the server', async () => {
-          admin(); let ok = 0;
-          for (const s of local) { try { await api('servers', { action: 'server_create', name: s.name, link: s.url, icon: s.icon || '', banner: s.banner || '' }); ok++; } catch (e) {} }
-          db.localServers = []; save(); await loadRemote(); renderDashboard(); toast(ok + ' of ' + local.length + ' uploaded');
-        })) || '',
-      box(name, url, icon, iconLink, banner, bannerLink, btn('Add affiliation', async () => {
-        admin(); need(name.input.value.trim() && url.input.value.trim(), 'Fill in name and link.');
-        await api('servers', { action: 'server_create', name: name.input.value.trim(), link: link(url.input.value), icon: await art(icon, iconLink, 256), banner: await art(banner, bannerLink, 800) });
-        await loadRemote(); renderDashboard(); toast('Affiliation added');
-      })), box(...db.settings.servers.map(s => el('div', { className: 'userrow' }, el('span', { textContent: s.name + ' · ' + s.url }),
-        btn('Remove', async () => {
-          admin();
-          if (!s.id) { db.settings.servers = db.settings.servers.filter(x => x !== s); save(); render(); return renderDashboard(); }
-          await api('servers', { action: 'server_delete', id: s.id }); await loadRemote(); renderDashboard(); toast('Affiliation removed');
-        }, 'btn ghost'))))];
+    const name = field('Name', { maxLength: 60 }), url = field('Invite / link', { type: 'url' });
+    return [heading('Affiliations'), box(name, url, btn('Add affiliation', async () => {
+      admin(); need(name.input.value.trim() && url.input.value.trim(), 'Fill in both fields.');
+      await api('servers', { action: 'server_create', name: name.input.value.trim(), link: link(url.input.value) }); await loadRemote(); renderDashboard(); toast('Affiliation added');
+    })), box(...db.settings.servers.map(s => el('div', { className: 'userrow' }, el('span', { textContent: s.name + ' · ' + s.url }),
+      btn('Remove', async () => { admin(); if (!s.id) { db.settings.servers = db.settings.servers.filter(x => x !== s); return done('Removed'); }
+        await api('servers', { action: 'server_delete', id: s.id }); await loadRemote(); renderDashboard(); toast('Affiliation removed'); }, 'btn ghost'))))];
   },
   Songs: () => {
     const title = field('Title', { maxLength: 60 }), file = field('Audio file (mp3, up to 12 MB)', { type: 'file', accept: 'audio/*' });
@@ -648,22 +606,7 @@ const panels = {
       return row;
     }))];
   },
-  Archive: () => [heading('Archive'),
-    db.localArchive?.length && box(el('p', { className: 'dim', textContent: db.localArchive.length + ' upload(s) only exist in this browser. Visitors cannot see them yet.' }),
-      btn('Upload them to the server', async () => {
-        admin(); let ok = 0, skip = 0;
-        for (const a of db.localArchive) {
-          try {
-            const blob = a.type ? await files('readonly', s => s.get(a.id)) : null;
-            if (!blob) { skip++; continue; }
-            if (a.type === 'image') await api('archive', { action: 'arch_create', type: 'image', title: a.title || '', data: await fit(blob) });
-            else if (blob.size <= 4e6) await uploadVideo(blob, a.title || ''); else { skip++; continue; }
-            ok++;
-          } catch (e) { skip++; }
-        }
-        db.localArchive = []; save(); await loadRemote(); renderDashboard(); toast(ok + ' uploaded' + (skip ? ', ' + skip + ' skipped (too big or missing)' : ''));
-      })) || '',
-    db.archive.length ? el('div', { className: 'grid' }, ...db.archive.map(archiveCard)) : box('No uploads yet.')],
+  Archive: () => [heading('Archive'), db.archive.length ? el('div', { className: 'grid' }, ...db.archive.map(archiveCard)) : box('No uploads yet.')],
   Site: () => {
     const tagline = field('Typed on the home page', { value: db.settings.tagline, maxLength: 60 });
     const announce = field('Shown as a small bar at the bottom', { value: db.settings.announce, maxLength: 160, rows: 3 }, 'textarea');
@@ -688,19 +631,6 @@ async function play() {
   if (playing !== song.id) { audio.src = song.url || await fileUrl(song.id); playing = song.id; }
   audio.volume = prefs.volume / 100; await audio.play().catch(() => {});
 }
-let armed = false;
-function armAutoplay() {
-  if (armed) return; armed = true;
-  const evs = ['pointerdown', 'keydown', 'touchstart'];
-  const go = () => { evs.forEach(e => removeEventListener(e, go, true)); armed = false; if (!prefs.musicOff && audio.paused) { prefs.music = true; play(); } };
-  evs.forEach(e => addEventListener(e, go, true));
-}
-async function autoplay() {
-  if (prefs.musicOff || !db.songs.length || !audio.paused) return;
-  prefs.music = true; await play();
-  if (audio.paused) armAutoplay();
-}
-audio.onloadedmetadata = () => { const sg = db.songs.find(x => x.id === playing); if (sg && !sg.seconds && isFinite(audio.duration)) sg.seconds = Math.round(audio.duration); };
 audio.onended = () => { prefs.track = (prefs.track + 1) % (db.songs.length || 1); savePrefs(); play(); };
 function click() {
   if (!prefs.sfx) return;
@@ -1109,7 +1039,6 @@ async function syncAll() { for (const u of [...db.users]) await syncDiscord(u); 
 let tick = 0;
 setInterval(() => { const t = db.settings.tagline; $('#tw').textContent = t.slice(0, Math.min(t.length, ++tick % (t.length + 30))); }, 90);
 applyTheme();
-autoplay();
 run(finishSignIn)().then(() => { render(); return loadRemote(); }).then(() => syncAll());
 </script>
 </body>
