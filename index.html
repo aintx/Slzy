@@ -417,7 +417,7 @@ async function api(name, payload) {
 const getJson = async url => {
   const r = await fetch(url, { cache: 'no-store' });
   const ct = r.headers.get('content-type') || '';
-  if (!r.ok) { const j = ct.includes('json') ? await r.json().catch(() => ({})) : {}; throw new Error(url + ' -> ' + r.status + (j.error ? ' ' + j.error : '')); }
+  if (!r.ok) { const j = ct.includes('json') ? await r.json().catch(() => ({})) : {}; throw new Error(url + ' -> ' + r.status + (j.error ? ' ' + j.error : '') + (j.detail ? ' (' + j.detail + ')' : '')); }
   if (!ct.includes('json')) throw new Error(url + ' did not return data (is the api folder deployed?)');
   return r.json();
 };
