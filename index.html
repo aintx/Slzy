@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- LINK PREVIEW -->
+<meta property="og:site_name" content="slzy">
+<meta property="og:title" content="slzy &lt;/3">
+<meta property="og:description" content="all about slzy">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://slzy.vercel.app/">
+<meta property="og:image" content="https://slzy.vercel.app/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>@ slzy</title>
+<meta name="theme-color" content="#050505">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23050505%22/%3E%3Ctext%20x=%2230%22%20y=%2247%22%20font-family=%22Georgia%2CTimes%20New%20Roman%2Cserif%22%20font-size=%2248%22%20font-weight=%22700%22%20font-style=%22italic%22%20text-anchor=%22middle%22%20fill=%22%23ededed%22%3Es%3C/text%3E%3Cpath%20transform=%22translate%2850%2015%29%22%20d=%22M0-8C1.3-3.3%203.3-1.3%208%200%203.3%201.3%201.3%203.3%200%208-1.3%203.3-3.3%201.3-8%200-3.3-1.3-1.3-3.3%200-8Z%22%20fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23050505%22/%3E%3Ctext%20x=%2230%22%20y=%2247%22%20font-family=%22Georgia%2CTimes%20New%20Roman%2Cserif%22%20font-size=%2248%22%20font-weight=%22700%22%20font-style=%22italic%22%20text-anchor=%22middle%22%20fill=%22%23ededed%22%3Es%3C/text%3E%3Cpath%20transform=%22translate%2850%2015%29%22%20d=%22M0-8C1.3-3.3%203.3-1.3%208%200%203.3%201.3%201.3%203.3%200%208-1.3%203.3-3.3%201.3-8%200-3.3-1.3-1.3-3.3%200-8Z%22%20fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--cs:#0a0a0a;--text:#ededed;--muted:#8c8c8c;--dim:#5a5a5a;--line:#2b2b2b;--card:rgba(10,10,10,.82);--panel:rgba(10,10,10,.94);--navbg:rgba(8,8,8,.7);--acc:#fff;--inv:#000;--ok:#62c9a0;--warn:#e2a64b;--err:#e5675f;--gold:#e8b83f;--mono:"JetBrains Mono","Cascadia Mono","IBM Plex Mono",Consolas,monospace;--smoke:url("img/smoke.jpg")}
+:root[data-theme=light]{--bg:#e9ecef;--cs:#f6f7f9;--text:#14161a;--muted:#555b63;--dim:#868c94;--line:#c5cad0;--card:rgba(255,255,255,.78);--panel:rgba(255,255,255,.95);--navbg:rgba(255,255,255,.78);--acc:#000;--inv:#fff;--ok:#2f9a74;--warn:#b9791c;--err:#c8473f;--gold:#b98a14}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font:13px var(--mono);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body.fine,body.fine *{cursor:none!important}
+em{font-style:normal}
+
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s ease,visibility .7s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .logo{font-size:clamp(90px,24vw,200px);animation:pulse 2.4s ease-in-out infinite}
+#intro .hex{font-size:11px;letter-spacing:.5em;color:var(--dim)}
+#intro .enter{font-size:12px;letter-spacing:.3em;color:var(--muted);animation:blink 1.2s steps(2) infinite}
+@keyframes pulse{50%{opacity:.55}}@keyframes blink{50%{opacity:.25}}
+.logo{font:clamp(100px,22vw,210px)/1 "UnifrakturMaguntia",serif;letter-spacing:.01em;color:var(--text);user-select:none}
+
+nav{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;padding:5px;width:max-content;max-width:calc(100vw - 20px);background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px}
+#links{display:flex;gap:4px;overflow-x:auto;min-width:0;scrollbar-width:none}#links::-webkit-scrollbar{display:none}
+.nav{flex:none;font-size:12px;letter-spacing:.1em;color:var(--muted);padding:9px 20px;border-radius:999px;transition:.2s;background:none;border:0;white-space:nowrap}
+.nav:hover{color:var(--text)}.nav.on{background:var(--acc);color:var(--inv)}
+#acct{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--line) center/cover;color:var(--text);display:grid;place-items:center;transition:.2s}
+#acct:hover{box-shadow:0 0 0 2px var(--acc)}
+#page-transition{position:fixed;inset:0;background:var(--bg);z-index:25;pointer-events:none;opacity:0;transition:opacity .22s}
+#page-transition.on{opacity:1}
+
+.pop{position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:31;width:min(330px,calc(100vw - 24px));max-height:calc(100dvh - 96px);overflow-y:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:popin .2s ease}
+@keyframes popin{from{opacity:0;transform:translate(-50%,-8px)}}
+.label{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--dim);margin:2px 0 10px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:13px}
+.line .label{margin:0}
+.switch{width:42px;height:24px;border-radius:999px;border:1px solid var(--line);background:transparent;position:relative;transition:.2s;flex:none}
+.switch:after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:.2s}
+.switch.on{background:var(--acc);border-color:var(--acc)}.switch.on:after{left:21px;background:var(--inv)}
+.seg{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;overflow-x:auto;max-width:100%;scrollbar-width:none;background:var(--card)}
+.seg .nav{padding:7px 14px}
+.song{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:8px 10px;font-size:12px;transition:.2s}
+.song:hover{background:rgba(127,127,127,.12)}
+.song.on{border-color:var(--line);background:rgba(127,127,127,.1)}
+.song>span:first-child{display:flex;align-items:center;justify-content:center}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.eq i{width:3px;height:100%;background:var(--text);border-radius:1px;transform-origin:bottom;animation:eq .9s ease-in-out infinite}.eq i:nth-child(2){animation-delay:.25s}.eq i:nth-child(3){animation-delay:.5s}
+.eq.off i{animation-play-state:paused;transform:scaleY(.3)}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.song .t{font-size:10px;color:var(--dim);flex:none;white-space:nowrap}
+.song>span:first-child{width:16px;flex:none;text-align:center;color:var(--dim);font-size:11px}
+.song span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.song small,.dim{color:var(--dim)}.song small{display:block;font-size:10px}
+.pop input[type=range]{accent-color:var(--acc)}
+
+.page{position:relative;z-index:2;display:none;flex-direction:column;min-height:100vh}
+.page.on{display:flex;animation:fade .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes fade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.page-background{position:fixed;inset:0;z-index:-2;background:var(--smoke) center/cover no-repeat;opacity:.5}
+.page-overlay{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,rgba(5,5,5,.25),rgba(5,5,5,.92) 75%)}
+:root[data-theme=light] .page-background{filter:invert(1);opacity:.55}
+:root[data-theme=light] .page-overlay{background:radial-gradient(ellipse at 50% 40%,rgba(233,236,239,.2),rgba(233,236,239,.9) 75%)}
+.wrap{flex:1;width:100%;max-width:1060px;margin:0 auto;padding:110px 22px 70px}
+h1,.members-title{font-size:clamp(26px,5vw,44px);font-weight:700;letter-spacing:-.02em}
+h2{display:flex;align-items:center;gap:12px;margin:28px 0 14px;font-size:13px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+h2:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:13px;padding:12px 28px;border-radius:999px;background:#eee;color:#0a0a0a;border:1px solid #eee;transition:.18s}
+.btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,255,255,.14)}
+.btn.ghost{background:rgba(0,0,0,.45);color:#d2d2d2;border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--acc);color:#fff;box-shadow:none}
+.btn.sm{padding:8px 16px;font-size:12px}
+:root[data-theme=light] .btn{background:#14161a;color:#f4f4f4;border-color:#14161a}
+:root[data-theme=light] .btn:hover{background:#000;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+:root[data-theme=light] .btn.ghost{background:rgba(255,255,255,.55);color:#2a2d32;border-color:var(--line)}
+:root[data-theme=light] .btn.ghost:hover{border-color:#000;color:#000;background:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+.logo-container{flex:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 22px 60px}
+.logo-container .logo{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
+.home-tag{font-size:clamp(14px,2.4vw,20px);letter-spacing:.22em;margin-top:18px;min-height:1.6em}
+.home-tag i{display:inline-block;width:.55em;height:1.05em;background:var(--text);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(2) infinite}
+.home-hex{font-size:11px;letter-spacing:.5em;color:var(--dim);margin:12px 0 32px}
+.stats{display:flex;gap:34px;justify-content:center;margin:38px 0 0;color:var(--dim);letter-spacing:.2em;font-size:11px;text-transform:uppercase}.stats b{display:block;font-size:24px;letter-spacing:0;color:var(--text)}
+.banner{display:block;width:100%;border-radius:14px;border:1px solid var(--line);margin-top:14px}.banner.wide{aspect-ratio:1920/420;object-fit:cover}
+.home-banners{width:100%;max-width:1060px;margin:0 auto;padding:0 22px 80px}
+
+.aff-h{font-size:clamp(36px,7.4vw,120px);white-space:normal}
+.ticker{overflow:hidden;margin:clamp(18px,4vh,38px) calc(-1 * clamp(16px,2.4vw,36px));-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:scrollx 34s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+.tick-item{display:flex;align-items:center;gap:44px;padding-right:44px;white-space:nowrap;font:800 clamp(20px,2.8vw,38px)/1.1 "Syne","Archivo Black","Arial Black",sans-serif;letter-spacing:-.01em;color:var(--text)}
+.tick-item:after{content:'\2726';font-size:.42em;color:var(--muted)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;padding:16px 16px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;background:#0b0b0c;isolation:isolate;color:#fff;transition:border-color .25s,transform .25s,box-shadow .25s}
+.door-bg{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 30% 20%,#1d1d20,#0a0a0b 70%) center/cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.door:after{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(rgba(0,0,0,.05) 15%,rgba(0,0,0,.9))}
+.door:hover{border-color:#fff;transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.door:hover .door-bg{transform:scale(1.07)}
+.door-icon{position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:10px;background:#000 center/cover no-repeat;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-weight:700;font-size:16px;text-transform:uppercase;color:#bbb}
+.door-name{position:relative;font:800 clamp(15px,1.5vw,20px)/1.15 "Syne","Archivo Black","Arial Black",sans-serif;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.door-meta{position:relative;display:flex;align-items:center;gap:8px;margin-top:10px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.door-meta i{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none}
+.door-join{position:relative;margin-top:12px;width:max-content;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid #fff}
+.door-mark{position:absolute;right:14px;bottom:4px;z-index:-1;font:800 clamp(30px,4.4vw,58px)/1 "Syne","Archivo Black","Arial Black",sans-serif;color:rgba(255,255,255,.1);white-space:nowrap;max-width:90%;overflow:hidden;pointer-events:none}
+.aff-hint{margin-top:16px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+#arc{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card,.box{border:1px solid var(--line);border-radius:14px;background:var(--card);backdrop-filter:blur(8px)}
+.card{overflow:hidden;text-align:center;padding:0 0 14px;transition:.2s}
+a.card:hover,button.card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.box{padding:18px;margin-bottom:12px;border-radius:16px}
+.box h1{font-size:30px;letter-spacing:-.02em}
+.cover{display:block;height:110px;background:linear-gradient(135deg,#1a1a1a,#0d0d0d) center/cover}
+.av{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#111 center/cover;color:#fff;font-weight:700;font-size:22px;border:3px solid var(--cs);flex:none}
+.card .av{margin:-34px auto 8px;position:relative}.av.small{width:28px;height:28px;font-size:11px;border-width:1px}.card .av.small{margin:0}
+.name{font-weight:700;overflow-wrap:anywhere;display:block}
+.card p{padding:8px 16px;color:var(--muted);font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.media{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.meta{display:flex;gap:10px;align-items:center;padding:12px 12px 0;text-align:left}.meta span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.socials{justify-content:center;margin:10px 0}
+.socials .btn{padding:5px 12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+
+dialog{margin:auto;width:min(440px,calc(100vw - 20px));max-height:90vh;background:var(--cs);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.field{display:block;margin:12px 0;color:var(--dim);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.field span{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.field input:not([type=file]),.field textarea,.field select{display:block;width:100%;background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--text);letter-spacing:0;text-transform:none;font-size:13px;outline:0;min-width:0}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--acc)}
+input[type=file]{font-size:12px;color:var(--muted);max-width:100%}
+input[type=file]::file-selector-button{margin-right:12px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:12px;transition:.2s}
+input[type=file]::file-selector-button:hover{border-color:var(--acc)}
+select{background:var(--cs);border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--text);outline:0}
+select option{background:var(--cs);color:var(--text)}
+.end{justify-content:flex-end;margin-top:18px}
+.userrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;margin-top:8px;border:1px solid var(--line);border-radius:14px}.userrow>span:not(.av){flex:1;min-width:140px;overflow-wrap:anywhere}.userrow>.av{flex:none}
+.userrow .btn{padding:6px 14px;font-size:11px}
+#dash-root .seg{margin-bottom:24px;width:max-content}
+#dash-root .head .label{margin:8px 0 0}
+
+#announce{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:29;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 24px));padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--navbg);backdrop-filter:blur(14px);font-size:12px;line-height:1.5}
+#announce button{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font-size:11px}
+#announce button:hover{color:var(--text);border-color:var(--acc)}
+#toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);z-index:65;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--cs);color:var(--text);font-size:12px;opacity:0;visibility:hidden;transition:.2s;pointer-events:none}
+#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+.srail{position:fixed;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;width:34px;padding:10px 0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;touch-action:none;user-select:none}
+.srail.on{opacity:1;visibility:visible}
+.srail-top{display:grid;place-items:center;width:28px;height:28px;margin-bottom:22px;background:none;border:0;color:var(--muted);border-radius:8px;transition:color .2s,background .2s}
+.srail-top:hover{color:var(--text);background:rgba(128,128,128,.14)}.srail-top svg{width:16px;height:16px;display:block}
+.srail-ticks{display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px 6px}
+.srail-ticks i{display:block;height:4px;width:14px;border-radius:999px;background:var(--dim);opacity:.75;transition:width .18s cubic-bezier(.2,.7,.2,1),background .18s,opacity .18s}
+.srail-ticks i.n1{width:19px;background:var(--muted);opacity:.9}.srail-ticks i.n2{width:16px}
+.srail-ticks i.a{width:28px;background:var(--text);opacity:1}
+.srail-ticks i.h1{width:22px;background:var(--muted);opacity:.95}.srail-ticks i.h0{width:26px;background:var(--text);opacity:1}
+@media(max-width:560px){.srail{right:2px;width:28px}.srail-ticks i{width:11px}.srail-ticks i.n1{width:15px}.srail-ticks i.n2{width:13px}.srail-ticks i.a{width:22px}}
+
+.cof{flex:1;width:100%;max-width:1560px;margin:0 auto;padding:100px clamp(16px,2.4vw,36px) 40px;display:flex;flex-direction:column;justify-content:center}
+.cof-eyebrow{display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.cof-eyebrow:after{content:'';width:46px;height:1px;background:var(--dim)}
+.cof-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 40px;flex-wrap:wrap;margin-top:18px}
+.cof-title{position:relative;font:800 clamp(46px,9.6vw,150px)/.9 "Syne","Archivo Black","Arial Black",Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase;background:linear-gradient(180deg,#fff 35%,#7d8086 115%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-bottom:.04em}
+:root[data-theme=light] .cof-title{background:linear-gradient(180deg,#14161a 35%,#8a9098 115%);-webkit-background-clip:text;background-clip:text}
+.spark{display:inline-block;width:.16em;height:.16em;margin-left:.06em;vertical-align:.62em;-webkit-text-fill-color:initial}
+.spark svg{width:100%;height:100%;display:block;fill:#e5484d;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(.7) rotate(45deg);opacity:.6}}
+.cof-tag{font-size:clamp(12px,1.2vw,15px);letter-spacing:.04em;color:var(--muted);padding-bottom:.6em}
+.cof-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:clamp(22px,5vh,56px) 0 14px}
+.cof-count{font-size:10px;letter-spacing:.25em;color:var(--dim);text-transform:uppercase}
+.pill{font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--navbg);backdrop-filter:blur(10px);color:var(--text);transition:.2s}
+.pill:hover:not(:disabled){border-color:var(--acc);transform:translateY(-1px)}
+.pill:disabled{opacity:.4;pointer-events:none}
+.deck{--n:13;--gap:12px;display:flex;flex-wrap:wrap;gap:var(--gap);align-items:flex-start}
+.pc{position:relative;flex:0 0 clamp(96px,calc((100% - var(--gap) * (var(--n) - 1)) / var(--n)),190px);aspect-ratio:5/7;perspective:1000px;outline:0;-webkit-tap-highlight-color:transparent}
+.pc-in{position:absolute;inset:0;transform-style:preserve-3d;transform:translateY(var(--lift,0px)) rotateY(var(--ry,0deg));transition:transform .62s cubic-bezier(.3,.8,.25,1)}
+.pc.up{--ry:180deg}
+.pc:hover,.pc:focus-visible{--lift:-9px}
+.pc-b,.pc-f{position:absolute;inset:0;border-radius:11px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(255,255,255,.14);transition:box-shadow .3s,border-color .3s}
+.pc:hover .pc-b,.pc:hover .pc-f{box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.pc.sel .pc-f,.pc:focus-visible .pc-b{border-color:#fff;box-shadow:0 0 0 1px #fff,0 16px 40px rgba(0,0,0,.6)}
+.pc-b{background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 11px),repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 11px),radial-gradient(ellipse at 50% 38%,#17181b,#09090a 72%)}
+.pc-b:before{content:'';position:absolute;inset:5px;border:1px solid rgba(255,255,255,.07);border-radius:7px}
+.pc-b .star{position:absolute;left:50%;top:50%;width:28%;margin:-14% 0 0 -14%;aspect-ratio:1;fill:#8d8f94;opacity:.75;transition:opacity .3s,transform .6s}
+.pc:hover .pc-b .star{opacity:1;transform:rotate(90deg) scale(1.1)}
+.pc-b .mark{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:italic 15px "UnifrakturMaguntia",serif;color:rgba(255,255,255,.16)}
+.pc-f{transform:rotateY(180deg);background:#111}
+.pc-img{position:absolute;inset:0;background:#141414 center/cover no-repeat;display:grid;place-items:center;font-size:clamp(34px,4.5vw,64px);font-weight:800;color:rgba(255,255,255,.25)}
+.pc-f:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 52%,rgba(0,0,0,.88))}
+.pc-name{position:absolute;left:9px;right:9px;bottom:9px;z-index:2;color:#fff;text-align:left}
+.pc-name b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-name small{display:block;margin-top:3px;font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.dot{position:absolute;right:8px;top:8px;z-index:2;width:6px;height:6px;border-radius:50%;background:#e5484d;box-shadow:0 0 8px #e5484d}
+.dot.r1{background:#e8b83f;box-shadow:0 0 8px #e8b83f}.dot.r2{background:#e5484d}.dot.r3{background:#bbb;box-shadow:0 0 6px #999}.dot.r4{background:#555;box-shadow:none}
+.idx{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--gold);font-weight:700}
+.idx b{font-size:11px}.idx i{font-style:normal;font-size:11px;margin-top:2px}
+.idx.tl{left:8px;top:8px}.idx.br{right:8px;bottom:8px;transform:rotate(180deg)}
+.pc-f .idx.tl{color:#f1c24c;text-shadow:0 1px 6px #000}
+.pc-view{position:absolute;right:7px;bottom:7px;z-index:3;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:11px;display:grid;place-items:center;opacity:0;transition:.2s}
+.pc:hover .pc-view,.pc-view:focus-visible{opacity:1}
+.pc-view:hover{background:#fff;color:#000}
+@media(hover:none){.pc-view{opacity:1}}
+.deck.deal .pc{animation:dealin .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i) * 45ms)}
+@keyframes dealin{from{opacity:0;transform:translateY(46px) rotate(5deg)}}
+.deck-empty{padding:34px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.08em;width:100%}
+@media(max-width:560px){.cof-bar{flex-wrap:wrap}.pc-name b{font-size:9px}}
+
+.cur{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:9999;pointer-events:none;will-change:transform}
+.cur svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .35s cubic-bezier(.3,.8,.25,1);filter:drop-shadow(0 0 3px rgba(255,255,255,.3));animation:glint 3s ease-in-out infinite}
+.cur path{fill:#fff;stroke:rgba(0,0,0,.7);stroke-width:.9;stroke-linejoin:round;transform-box:view-box;transform-origin:50% 50%;animation:curspin 3.2s ease-in-out infinite}
+.cur.hit path{animation-duration:2s}
+@keyframes curspin{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.cur.hit svg{transform:scale(1.5) rotate(90deg)}
+.cur.down svg{transform:scale(.72) rotate(-20deg);transition-duration:.12s}
+@keyframes glint{50%{filter:drop-shadow(0 0 7px rgba(255,255,255,.65))}}
+:root[data-theme=light] .cur path{fill:#14161a;stroke:rgba(255,255,255,.85)}
+:root[data-theme=light] .cur svg{filter:drop-shadow(0 0 3px rgba(0,0,0,.25))}
+.pulse{position:fixed;z-index:9998;pointer-events:none;border:1px solid var(--text);border-radius:50%;width:10px;height:10px;margin:-5px 0 0 -5px;animation:ring .42s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes ring{to{transform:scale(7);opacity:0}}
+
+*{scrollbar-width:thin;scrollbar-color:var(--dim) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--dim);border-radius:999px;border:2px solid transparent;background-clip:padding-box;min-height:36px}
+
+@media(max-width:560px){.nav{padding:9px 11px;font-size:11px}.stats{gap:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div id="intro">
+  <div class="logo">slzy</div>
+  <div class="hex">liya,owey,mara</div>
+  <div class="enter">[ click to enter ]</div>
+</div>
+
+<nav>
+  <div id="links"><a class="nav" href="#home">Home</a><a class="nav" href="#affiliations">Affiliations</a><a class="nav" href="#archive">Archive</a><a class="nav" href="#slzy">Slzy</a><a class="nav" href="#dashboard" id="dash-link" hidden>Dashboard</a></div>
+  <button type="button" class="nav" id="settings">Settings</button>
+  <button type="button" id="acct"></button>
+</nav>
+<div id="page-transition"></div>
+<div class="pop" id="pop" hidden></div>
+
+<div class="srail" id="srail" aria-hidden="true">
+  <button type="button" class="srail-top" id="srail-top" tabindex="-1" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button>
+  <div class="srail-ticks" id="srail-ticks"></div>
+</div>
+
+<section id="home" class="page">
+  <div class="page-background"></div><div class="page-overlay"></div>
+  <div class="logo-container">
+    <div class="logo">slzy</div>
+    <div class="home-tag"><span id="tw"></span><i></i></div>
+    <div class="home-hex">sleezy</div>
+    <div class="row" style="justify-content:center"><a class="btn" href="#slzy">Meet the tomboys</a><a class="btn ghost" href="#affiliations">Join the server</a><a class="btn ghost" href="#archive">Archive</a></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="home-banners">
+    <img class="banner wide" src="img/banner-wide.jpg" alt="all about sleezy.">
+    <img class="banner" src="img/banner.jpg" alt="slzy group banner">
+  </div>
+</section>
+
+<section id="slzy" class="page">
+  <div class="page-background"></div><div class="page-overlay"></div>
+  <div class="cof">
+    <div class="cof-eyebrow">slzy &mdash; all about slzy</div>
+    <div class="cof-top">
+      <h1 class="cof-title">all about slzy<span class="spark"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-12C2-5 5-2 12 0 5 2 2 5 0 12-2 5-5 2-12 0-5-2-2-5 0-12Z"/></svg></span><br></3</h1>
+      <p class="cof-tag">listahan ng mga tomboy: owey,mara,liya,astn</p>
+    </div>
+    <div class="cof-bar">
+      <span class="cof-count" id="cof-count"></span>
+      <div class="row" style="gap:8px"><button type="button" class="pill" id="flip-all">Flip all</button><button type="button" class="pill" id="shuffle">Shuffle</button></div>
+    </div>
+    <div class="deck" id="deck" aria-label="slzy members"></div>
+  </div>
+</section>
+
+<section id="affiliations" class="page">
+  <div class="page-background"></div><div class="page-overlay"></div>
+  <div class="cof">
+    <div class="cof-eyebrow">slzy &mdash; affiliations</div>
+    <h1 class="cof-title aff-h">Affiliations</h1>
+    <div class="ticker" id="aff-ticker"><div class="ticker-track" id="aff-track"></div></div>
+    <div class="doors" id="server-list"></div>
+    <p class="aff-hint">tap a door to walk through it.</p>
+  </div>
+</section>
+
+<section id="archive" class="page">
+  <div class="page-background"></div><div class="page-overlay"></div>
+  <div class="wrap">
+    <div class="head"><h1>Archive</h1><button type="button" class="btn sm" id="upload" hidden>Upload</button></div>
+    <div class="grid" id="arc"></div>
+  </div>
+</section>
+
+<section id="dashboard" class="page">
+  <div class="page-background"></div><div class="page-overlay"></div>
+  <div class="wrap" id="dash-root"></div>
+</section>
+
+<dialog></dialog>
+<div id="announce" hidden><span></span><button type="button" aria-label="Dismiss">✕</button></div>
+<div id="toast" role="status"></div>
+<script>
+const CLIENT_ID = '1358624297538814044';
+const OWNER_IDS = ['1524068719297429586'];
+const INVITE = 'https://discord.gg/KUhGy2y4uB';
+const LABEL = { owner: '$$$', above: 'above all', respected: 'respected', slzy: 'slzy', pending: 'guest' };
+const SOCIALS = ['discord', 'instagram', 'tiktok', 'facebook', 'x', 'youtube', 'spotify', 'website'];
+const KEY = 'slzy-data';
+const $ = s => document.querySelector(s);
+
+const read = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+let db = read(KEY, { users: [], me: null, settings: {} });
+db.settings = { tagline: 'all about sleezy.', announce: '', servers: [{ name: 'slzy server', url: INVITE }], ...db.settings };
+db.archive ||= []; db.songs ||= [];
+const save = () => { if (!write(KEY, db)) toast('Browser storage is full or blocked.'); };
+const prefs = { music: true, volume: 70, sfx: true, theme: 'dark', track: 0, ...read('slzy-prefs', {}) };
+const savePrefs = () => write('slzy-prefs', prefs);
+
+const idb = new Promise((ok, no) => { const r = indexedDB.open('slzy-files', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+idb.catch(() => {});
+async function files(mode, fn) {
+  const t = (await idb).transaction('f', mode), req = fn(t.objectStore('f'));
+  return new Promise((ok, no) => { t.oncomplete = () => ok(req.result); t.onerror = t.onabort = () => no(new Error('Could not save the file. Storage may be full.')); });
+}
+const urls = {};
+async function fileUrl(id) {
+  if (!urls[id]) { const blob = await files('readonly', s => s.get(id)); if (blob) urls[id] = URL.createObjectURL(blob); }
+  return urls[id] || '';
+}
+const b64 = u8 => { let t = ''; for (let i = 0; i < u8.length; i += 0x8000) t += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(t); };
+async function fit(file, limit = 580000) {
+  for (const [m, q] of [[1600, .85], [1400, .75], [1100, .7], [800, .62], [600, .55]]) { const d = await shrink(file, m, q); if (d.length <= limit) return d; }
+  throw new Error('That image is too big. Try a smaller one.');
+}
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; }
+const btn = (text, onclick, cls = 'btn') => el('button', { type: 'button', className: cls, textContent: text, onclick: run(onclick) });
+function run(fn) { return async e => { try { await fn(e); } catch (err) { toast(err.message); } }; }
+function need(ok, message) { if (!ok) throw new Error(message); }
+function toast(message) {
+  const t = $('#toast'); ($('dialog').open ? $('dialog') : document.body).append(t);
+  t.textContent = message; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2800);
+}
+function link(v) { v = String(v || '').trim(); need(!v || /^https?:\/\/[^\s"'<>]+$/i.test(v), 'Links must start with http:// or https://'); return v; }
+const me = () => db.users.find(u => u.id === db.me);
+const boss = u => !!u && (u.role === 'owner' || OWNER_IDS.includes(u.discordId));
+const isAdmin = () => boss(me()) || me()?.role === 'above';
+const member = () => !!me() && (isAdmin() || me().role !== 'pending');
+const listed = () => db.users.filter(u => u.role !== 'pending');
+function avatar(u, small) {
+  const a = el('span', { className: 'av' + (small ? ' small' : '') });
+  if (pic(u)) a.style.backgroundImage = `url("${pic(u)}")`; else a.textContent = (u?.name || '?')[0].toUpperCase();
+  return a;
+}
+function cover(u) { const c = el('span', { className: 'cover' }); if (u.banner) c.style.backgroundImage = `url("${u.banner}")`; return c; }
+function field(label, props, tag = 'input') {
+  const input = el(tag, props), count = el('em');
+  if (props.maxLength) { const update = () => count.textContent = input.value.length + '/' + props.maxLength; input.addEventListener('input', update); update(); }
+  const wrap = el('label', { className: 'field' }, el('span', {}, label, count), input); wrap.input = input; return wrap;
+}
+function modal(...nodes) { const d = $('dialog'); document.body.append($('#toast')); d.replaceChildren(...nodes); if (!d.open) d.showModal(); }
+const close = () => $('dialog').close();
+function shrink(file, max, q = .85) {
+  return new Promise((ok, no) => {
+    const img = new Image(), src = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height)), c = el('canvas', { width: img.width * k, height: img.height * k });
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(src); ok(c.toDataURL('image/jpeg', q));
+    };
+    img.onerror = () => no(new Error('That file is not an image.')); img.src = src;
+  });
+}
+
+const ERR = { invalid_or_expired_login: 'Your sign in expired. Sign in with Discord again.', bad_request: 'Sign out and sign in with Discord again, then retry.', admins_only: 'No access.', owners_only: 'Only owners can do that.',
+  is_owner: 'That member is an owner.', bad_id: 'That Discord ID is not valid.', bad_role: 'Unknown role.', bad_image: 'That image is too big or not supported.',
+  bad_link: 'That link is not valid. Use an https link ending in .mp3', bad_invite: 'Use a full https link.', bad_name: 'Add a name.', bad_audio: 'Use an mp3/m4a/ogg/wav file under 12 MB.', limit_reached: 'You can only have 2 uploads. Delete one first.', not_allowed: 'Only members can upload.', bad_video: 'Video must be mp4, webm or mov under 4 MB.', not_yours: 'That is not your upload.', bad_chunk: 'Upload failed. Try again.', missing_chunks: 'Upload failed. Try again.', not_found: 'Not found.', archive_full: 'The archive is full.', songs_full: 'Too many songs.', servers_full: 'Too many affiliations.', bad_type: 'Unknown type.',
+  storage_not_configured: 'The database is not connected yet.', member_list_full: 'The member list is full.', server_error: 'Server error. Try again.' };
+const token = () => { const t = read('slzy-tok', null); return t && t.exp > Date.now() ? t.t : ''; };
+async function api(name, payload) {
+  if (!token()) throw new Error('Sign out and sign in with Discord again, then retry.');
+  const r = await fetch('/api/' + name, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token(), ...payload }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(ERR[j.error] || j.error || 'Request failed');
+  return j;
+}
+const getJson = async url => {
+  const r = await fetch(url, { cache: 'no-store' });
+  const ct = r.headers.get('content-type') || '';
+  if (!r.ok) { const j = ct.includes('json') ? await r.json().catch(() => ({})) : {}; throw new Error(url + ' -> ' + r.status + (j.error ? ' ' + j.error : '') + (j.detail ? ' (' + j.detail + ')' : '')); }
+  if (!ct.includes('json')) throw new Error(url + ' did not return data (is the api folder deployed?)');
+  return r.json();
+};
+let reported = false;
+const cdnImg = (kind, id, hash, size) => hash ? `https://cdn.discordapp.com/${kind}/${id}/${hash}.${hash.startsWith('a_') ? 'gif' : 'png'}?size=${size}` : '';
+function fromProfile(p) {
+  return { id: 'd' + p.id, discordId: p.id, username: p.username || p.id, name: p.name || p.global_name || p.username || 'New member', role: p.role || 'pending',
+    bio: p.bio || '', song: p.song || '', socials: p.soc || {}, autoName: !p.name,
+    avatar: p.av ? `/api/profile?img=${p.id}&k=avatar&v=${p.av}` : cdnImg('avatars', p.id, p.avatar, 256),
+    banner: p.bn ? `/api/profile?img=${p.id}&k=banner&v=${p.bn}` : cdnImg('banners', p.id, p.banner, 600) };
+}
+const serverRole = r => r === 'pending' ? '' : r;
+let loadingRemote;
+async function loadRemote(force) {
+  if (loadingRemote) return loadingRemote;
+  return loadingRemote = (async () => {
+    const before = JSON.stringify([db.users, db.songs, db.settings, db.archive]);
+    let d;
+    try { d = await getJson('/api/site' + (force ? '?t=' + Date.now() : '')); }
+    catch (err) { if (!reported) { reported = true; console.warn('slzy server:', err); toast('Server problem: ' + (err?.message || err)); } return; }
+    const remote = d.profiles.map(fromProfile), mine = me();
+    const keepMine = mine && !remote.some(u => u.id === mine.id) ? [mine] : [];
+    const old = new Map(db.users.map(u => [u.id, u]));
+    db.users = [...remote.map(u => { const o = old.get(u.id); if (!o) return u;
+      return { ...u, avatar: u.avatar || o.avatar, banner: u.banner || o.banner, username: u.username === u.discordId && o.username ? o.username : u.username, name: u.name === 'New member' && o.name ? o.name : u.name }; }), ...keepMine];
+    db.songs = d.songs.map(x => ({ id: x.id, title: x.title, seconds: x.d, url: x.kind === 'link' ? x.url : '/api/songs?audio=' + x.id }));
+    if (prefs.track >= db.songs.length) prefs.track = 0;
+    if (d.configured) {
+      if (!db.localServers && db.settings.servers.some(x => !x.id)) db.localServers = db.settings.servers.filter(x => !x.id);
+      db.settings.servers = d.servers.map(x => ({ id: x.id, name: x.name, url: x.link, icon: x.icon, banner: x.banner }));
+    }
+    if (!db.localArchive && db.archive.some(a => !a.remote)) db.localArchive = db.archive.filter(a => !a.remote);
+    db.archive = d.archive.map(x => ({ id: x.id, remote: 1, type: x.type, kind: x.kind, yt: x.yt, url: x.url, title: x.title, by: 'd' + x.uid, date: new Date(x.ts).toLocaleDateString() }));
+    db.settings.tagline = d.settings.tagline || 'all about sleezy.'; db.settings.announce = d.settings.announcement || '';
+    if (JSON.stringify([db.users, db.songs, db.settings, db.archive]) !== before) { save(); render(); }
+    autoplay();
+    if (mine && !remote.some(u => u.id === mine.id)) {
+      if (token()) { try { await api('profile', { action: 'sync' }); setTimeout(() => loadRemote(true), 0); } catch (e) {} }
+      else if (!loadRemote.warned) { loadRemote.warned = true; toast('Sign out and sign in with Discord again so everyone can see you.'); }
+    }
+    if (!d.configured && isAdmin() && token() && !db.autoMig && db.settings.servers.some(x => !x.id && x.name !== 'slzy server')) {
+      db.autoMig = true; save(); let ok = 0;
+      for (const sv of db.settings.servers.filter(x => !x.id)) { try { await api('servers', { action: 'server_create', name: sv.name, link: sv.url, icon: sv.icon || '', banner: sv.banner || '' }); ok++; } catch (e) {} }
+      if (ok) { toast(ok + ' affiliation(s) published for everyone'); setTimeout(() => loadRemote(true), 0); }
+    }
+  })().finally(() => { loadingRemote = null; });
+}
+setInterval(() => { if (!document.hidden) loadRemote(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadRemote(); });
+
+const redirectUri = () => location.origin + location.pathname;
+function signIn() {
+  if (!location.protocol.startsWith('http')) return modal(el('div', { className: 'label', textContent: 'Discord sign in' }),
+    el('p', { textContent: 'Put this page on a website first, then add its address under OAuth2 > Redirects in the Discord Developer Portal.' }),
+    el('div', { className: 'row end' }, btn('Close', close)));
+  const state = newId() + newId();
+  sessionStorage.setItem('slzy-state', state);
+  location.href = 'https://discord.com/oauth2/authorize?' + new URLSearchParams({ client_id: CLIENT_ID, response_type: 'token', redirect_uri: redirectUri(), scope: 'identify', state });
+}
+async function finishSignIn() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (!p.has('access_token') && !p.has('error')) return;
+  history.replaceState(null, '', redirectUri());
+  need(!p.has('error'), 'Discord sign in was cancelled.');
+  const expected = sessionStorage.getItem('slzy-state'); sessionStorage.removeItem('slzy-state');
+  need(expected && p.get('state') === expected, 'Sign in expired. Try again.');
+  const res = await fetch('https://discord.com/api/users/@me', { headers: { Authorization: 'Bearer ' + p.get('access_token') } });
+  need(res.ok, 'Discord did not confirm the sign in.');
+  const d = await res.json();
+  let u = db.users.find(x => x.discordId === d.id);
+  if (!u) db.users.push(u = { id: 'd' + d.id, discordId: d.id, username: d.username, name: d.global_name || d.username, role: 'pending', bio: '', avatar: '', banner: '', song: '', socials: {} });
+  if (u.name === 'Test user' || u.username === d.id) Object.assign(u, { username: d.username, name: d.global_name || d.username });
+  if (OWNER_IDS.includes(d.id)) u.role = 'above';
+  if (!u.avatar && d.avatar) u.avatar = `https://cdn.discordapp.com/avatars/${d.id}/${d.avatar}.png?size=256`;
+  write('slzy-tok', { t: p.get('access_token'), exp: Date.now() + (Number(p.get('expires_in')) || 604800) * 1000 });
+  db.me = u.id; save();
+  try { await api('profile', { action: 'sync' }); } catch (e) { toast(e.message); }
+}
+
+function showProfile(u) {
+  modal(el('div', { className: 'card' }, cover(u), avatar(u), el('b', { className: 'name', textContent: u.name }),
+    el('div', { className: 'dim', textContent: '@' + u.username + ' · ' + LABEL[u.role] }), el('p', { textContent: u.bio }),
+    el('div', { className: 'row socials' }, ...Object.entries(u.socials || {}).map(([k, v]) => el('a', { className: 'btn ghost', href: v, textContent: k, target: '_blank', rel: 'noopener noreferrer' }))),
+    u.song && el('audio', { src: u.song, controls: true })), el('div', { className: 'row end' }, btn('Close', close)));
+}
+function editProfile() {
+  const u = me();
+  const name = field('Display name', { value: u.name, maxLength: 32 }), bio = field('Bio', { value: u.bio, maxLength: 200, rows: 3 }, 'textarea');
+  const pfp = field('Profile picture', { type: 'file', accept: 'image/*' }), banner = field('Banner', { type: 'file', accept: 'image/*' });
+  const song = field('Profile song link (.mp3)', { value: u.song || '', type: 'url' });
+  const socials = SOCIALS.map(k => [k, field(k + ' link', { value: u.socials?.[k] || '', type: 'url' })]);
+  modal(el('div', { className: 'label', textContent: 'Edit profile' }), pfp, banner, name, bio, song, ...socials.map(s => s[1]),
+    el('div', { className: 'row end' }, btn('Cancel', close, 'btn ghost'), btn('Save', async () => {
+      const next = { name: name.input.value.trim() || u.username, bio: bio.input.value, song: link(song.input.value),
+        socials: Object.fromEntries(socials.map(([k, f]) => [k, link(f.input.value)]).filter(s => s[1])) };
+      const out = { action: 'save', name: next.name === u.username ? '' : next.name, bio: next.bio, song: next.song, socials: next.socials };
+      if (pfp.input.files[0]) out.avatarImg = await shrink(pfp.input.files[0], 256);
+      if (banner.input.files[0]) out.bannerImg = await shrink(banner.input.files[0], 900);
+      await api('profile', out); await loadRemote(true); close(); render(); toast('Profile saved');
+    })));
+}
+
+async function uploadVideo(file, title) {
+  need(['video/mp4', 'video/webm', 'video/quicktime'].includes(file.type), 'Use an mp4, webm or mov video.');
+  need(file.size <= 4e6, 'Video must be under 4 MB. For bigger videos paste a YouTube or .mp4 link.');
+  const cs = 375000, n = Math.ceil(file.size / cs), buf = new Uint8Array(await file.arrayBuffer());
+  const c = await api('archive', { action: 'arch_create', type: 'video', title, size: file.size, chunks: n, mime: file.type });
+  for (let i = 0; i < n; i++) { toast('Uploading ' + (i + 1) + '/' + n); await api('archive', { action: 'arch_chunk', id: c.id, i, data: b64(buf.subarray(i * cs, (i + 1) * cs)) }); }
+  await api('archive', { action: 'arch_finish', id: c.id });
+}
+function uploadDialog() {
+  let type = 'image';
+  const input = el('input', { type: 'file', accept: 'image/*', hidden: true });
+  const pick = btn('CHOOSE IMAGE', () => input.click(), 'btn ghost');
+  const chosen = el('span', { className: 'dim' });
+  const note = el('p', { className: 'dim', textContent: 'Images are resized automatically. Everyone can see your upload.', style: 'text-align:right;margin-top:10px;font-size:11px' });
+  const vlink = field('or a video link (YouTube or .mp4)', { type: 'url' });
+  vlink.hidden = true;
+  const seg = el('div', { className: 'seg' });
+  for (const t of ['image', 'video']) seg.append(btn(t[0].toUpperCase() + t.slice(1), () => {
+    type = t; input.value = ''; chosen.textContent = ''; input.accept = t + '/*'; pick.textContent = 'CHOOSE ' + t.toUpperCase(); vlink.hidden = t === 'image';
+    note.textContent = t === 'image' ? 'Images are resized automatically. Everyone can see your upload.' : 'Videos up to 4 MB, or paste a YouTube or .mp4 link.';
+    [...seg.children].forEach(b => b.classList.toggle('on', b.textContent.toLowerCase() === t));
+  }, 'nav' + (t === type ? ' on' : '')));
+  input.onchange = () => chosen.textContent = input.files[0]?.name || '';
+  const title = field('Title (optional)', { maxLength: 60 });
+  let busy = false;
+  modal(el('div', { className: 'label', textContent: 'Upload to archive' }), seg, el('div', { className: 'label', textContent: 'File' }),
+    el('div', { className: 'row' }, pick, input, chosen), vlink, title,
+    el('div', { className: 'row end' }, btn('Cancel', close, 'btn ghost'), btn('Upload', async () => {
+      if (busy) return; busy = true;
+      try {
+        const t = title.input.value.trim(), f = input.files[0];
+        if (type === 'image') {
+          need(f, 'Choose a file first.'); need(f.type.startsWith('image/'), 'That is not an image.');
+          await api('archive', { action: 'arch_create', type: 'image', title: t, data: await fit(f) });
+        } else if (vlink.input.value.trim()) {
+          await api('archive', { action: 'arch_create', type: 'video', title: t, link: link(vlink.input.value) });
+        } else {
+          need(f, 'Choose a video or paste a link.');
+          await uploadVideo(f, t);
+        }
+        await loadRemote(true); close(); render(); toast('Uploaded');
+      } finally { busy = false; }
+    })), note);
+}
+async function removeEntry(a) {
+  if (!confirm('Delete this upload?')) return;
+  await api('archive', { action: 'arch_delete', id: a.id });
+  await loadRemote(true); render(); if (location.hash === '#dashboard') renderDashboard();
+}
+function archiveCard(a) {
+  const by = db.users.find(u => u.id === a.by);
+  let media = null;
+  if (a.kind === 'yt') media = el('a', { href: 'https://www.youtube.com/watch?v=' + a.yt, target: '_blank', rel: 'noopener noreferrer' }, el('img', { className: 'media', alt: a.title || 'video', src: 'https://i.ytimg.com/vi/' + a.yt + '/hqdefault.jpg' }));
+  else if (a.type === 'video') media = el('video', { className: 'media', controls: true, preload: 'metadata', src: a.kind === 'link' ? a.url : '/api/archive?media=' + a.id });
+  else if (a.type === 'image') media = el('img', { className: 'media', alt: a.title || 'archive image', src: '/api/archive?media=' + a.id });
+  return el('div', { className: 'card' }, media,
+    el('div', { className: 'meta' }, avatar(by, true), el('span', {}, el('b', { className: 'name', textContent: a.title || by?.name || 'untitled' }),
+      el('small', { className: 'dim', textContent: a.date || '' })),
+      member() && (isAdmin() || a.by === db.me) && btn('✕', () => removeEntry(a), 'btn ghost')));
+}
+
+const TABS = ['Overview', 'Affiliations', 'Songs', 'Members', 'Archive', 'Site'];
+let tab = 'Overview';
+const box = (...kids) => el('div', { className: 'box' }, ...kids);
+const heading = text => el('h2', { textContent: text });
+function admin() { need(isAdmin(), 'No access.'); }
+function done(message) { save(); render(); toast(message); }
+function roleSelect(value) {
+  const s = el('select', {}, ...Object.keys(LABEL).filter(r => r !== 'owner' || boss(me())).map(r => el('option', { value: r, textContent: LABEL[r] })));
+  s.value = value; return s;
+}
+const panels = {
+  Overview: () => [heading('Overview'), el('div', { className: 'grid' }, ...[['members', listed().length], ['waiting to be added', db.users.length - listed().length],
+    ['archive uploads', db.archive.length], ['songs', db.songs.length], ['affiliations', db.settings.servers.length]].map(([l, n]) => box(el('h1', { textContent: n }), el('div', { className: 'label', textContent: l }))))],
+  Affiliations: () => {
+    const name = field('Name', { maxLength: 40 }), url = field('Invite / link (https)', { type: 'url' });
+    const icon = field('Icon image (optional)', { type: 'file', accept: 'image/*' }), iconLink = field('or icon link', { type: 'url' });
+    const banner = field('Banner image (optional)', { type: 'file', accept: 'image/*' }), bannerLink = field('or banner link', { type: 'url' });
+    const art = async (f, l, max) => f.input.files[0] ? await shrink(f.input.files[0], max, .75) : link(l.input.value);
+    const local = db.localServers?.length ? db.localServers : db.settings.servers.filter(s => !s.id);
+    return [heading('Affiliations'),
+      local.length && box(el('p', { className: 'dim', textContent: local.length + ' affiliation(s) only exist in this browser: ' + local.map(s => s.name).join(', ') + '. Visitors cannot see them yet.' }),
+        btn('Upload them to the server', async () => {
+          admin(); let ok = 0;
+          for (const s of local) { try { await api('servers', { action: 'server_create', name: s.name, link: s.url, icon: s.icon || '', banner: s.banner || '' }); ok++; } catch (e) {} }
+          db.localServers = []; save(); await loadRemote(true); renderDashboard(); toast(ok + ' of ' + local.length + ' uploaded');
+        })) || '',
+      box(name, url, icon, iconLink, banner, bannerLink, btn('Add affiliation', async () => {
+        admin(); need(name.input.value.trim() && url.input.value.trim(), 'Fill in name and link.');
+        await api('servers', { action: 'server_create', name: name.input.value.trim(), link: link(url.input.value), icon: await art(icon, iconLink, 256), banner: await art(banner, bannerLink, 800) });
+        await loadRemote(true); renderDashboard(); toast('Affiliation added');
+      })), box(...db.settings.servers.map(s => el('div', { className: 'userrow' }, el('span', { textContent: s.name + ' · ' + s.url }),
+        btn('Remove', async () => {
+          admin();
+          if (!s.id) { db.settings.servers = db.settings.servers.filter(x => x !== s); save(); render(); return renderDashboard(); }
+          await api('servers', { action: 'server_delete', id: s.id }); await loadRemote(true); renderDashboard(); toast('Affiliation removed');
+        }, 'btn ghost'))))];
+  },
+  Songs: () => {
+    const title = field('Title', { maxLength: 60 }), file = field('Audio file (mp3, up to 12 MB)', { type: 'file', accept: 'audio/*' });
+    const songUrl = field('or a song link (https ... .mp3)', { type: 'url' });
+    const b64 = u8 => { let t = ''; for (let i = 0; i < u8.length; i += 0x8000) t += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(t); };
+    return [heading('Songs'), box(title, file, songUrl, btn('Add song', async () => {
+      admin(); const f = file.input.files[0], t = title.input.value.trim();
+      if (songUrl.input.value.trim()) {
+        await api('songs', { action: 'song_create', title: t || 'Untitled', artist: 'slzy', link: link(songUrl.input.value) });
+      } else {
+        need(f && f.type.startsWith('audio/'), 'Choose an audio file or paste a link.'); need(f.size <= 12e6, 'Song must be under 12 MB.');
+        const probe = new Audio(URL.createObjectURL(f));
+        const seconds = await new Promise(ok => { probe.onloadedmetadata = () => ok(probe.duration); probe.onerror = () => ok(0); });
+        const cs = 375000, n = Math.ceil(f.size / cs), buf = new Uint8Array(await f.arrayBuffer());
+        const c = await api('songs', { action: 'song_create', title: t || f.name.replace(/\.\w+$/, ''), artist: 'slzy', d: Math.round(seconds || 0), size: f.size, cs, chunks: n, mime: f.type });
+        for (let i = 0; i < n; i++) { toast('Uploading ' + (i + 1) + '/' + n); await api('songs', { action: 'song_chunk', id: c.id, i, data: b64(buf.subarray(i * cs, (i + 1) * cs)) }); }
+        await api('songs', { action: 'song_finish', id: c.id });
+      }
+      await loadRemote(true); renderDashboard(); toast('Song added');
+    })), box(...db.songs.map(s => el('div', { className: 'userrow' }, el('span', { textContent: s.title }), btn('Remove', async () => {
+      admin(); audio.pause(); audio.removeAttribute('src'); playing = ''; prefs.track = 0; savePrefs();
+      await api('songs', { action: 'song_delete', id: s.id }); await loadRemote(true); renderDashboard(); toast('Song removed');
+    }, 'btn ghost'))))];
+  },
+  Members: () => {
+    const id = field('Discord ID', { inputMode: 'numeric' }), name = field('Display name', { maxLength: 32 }), role = roleSelect('slzy');
+    return [heading('Add member'), box(id, name, el('label', { className: 'field' }, el('span', { textContent: 'Role' }), role), btn('Add member', async () => {
+      admin(); const d = id.input.value.trim();
+      need(/^\d{17,20}$/.test(d), 'A Discord ID is 17 to 20 digits.');
+      need(role.value !== 'owner' || boss(me()), 'Only owners can give $$$.');
+      await api('profile', { action: 'admin_set', id: d, role: serverRole(role.value), name: name.input.value.trim() });
+      await loadRemote(true); renderDashboard(); toast('Member added'); syncAll();
+    })), heading('Members'), box(...db.users.map(u => {
+      const row = el('div', { className: 'userrow' }, avatar(u, true), el('span', { textContent: u.name + ' @' + u.username }));
+      const fixed = OWNER_IDS.includes(u.discordId);
+      if (fixed || (boss(u) && !boss(me()))) { row.append(el('em', { className: 'dim', textContent: LABEL[u.role] + (fixed ? ' · owner' : ' · locked') })); return row; }
+      const select = roleSelect(u.role);
+      select.onchange = run(async () => {
+        admin();
+        await api('profile', { action: 'admin_set', id: u.discordId, role: serverRole(select.value) });
+        await loadRemote(true); renderDashboard(); toast('Role changed');
+      });
+      row.append(select);
+      if (u.id !== db.me) row.append(btn('Remove', async () => { admin(); if (confirm('Remove ' + u.name + '?')) { await api('profile', { action: 'admin_remove', id: u.discordId }); await loadRemote(true); renderDashboard(); toast('Member removed'); } }, 'btn ghost'));
+      return row;
+    }))];
+  },
+  Archive: () => [heading('Archive'),
+    db.localArchive?.length && box(el('p', { className: 'dim', textContent: db.localArchive.length + ' upload(s) only exist in this browser. Visitors cannot see them yet.' }),
+      btn('Upload them to the server', async () => {
+        admin(); let ok = 0, skip = 0;
+        for (const a of db.localArchive) {
+          try {
+            const blob = a.type ? await files('readonly', s => s.get(a.id)) : null;
+            if (!blob) { skip++; continue; }
+            if (a.type === 'image') await api('archive', { action: 'arch_create', type: 'image', title: a.title || '', data: await fit(blob) });
+            else if (blob.size <= 4e6) await uploadVideo(blob, a.title || ''); else { skip++; continue; }
+            ok++;
+          } catch (e) { skip++; }
+        }
+        db.localArchive = []; save(); await loadRemote(true); renderDashboard(); toast(ok + ' uploaded' + (skip ? ', ' + skip + ' skipped (too big or missing)' : ''));
+      })) || '',
+    db.archive.length ? el('div', { className: 'grid' }, ...db.archive.map(archiveCard)) : box('No uploads yet.')],
+  Site: () => {
+    const tagline = field('Typed on the home page', { value: db.settings.tagline, maxLength: 60 });
+    const announce = field('Shown as a small bar at the bottom', { value: db.settings.announce, maxLength: 160, rows: 3 }, 'textarea');
+    return [heading('Home tagline'), box(tagline, el('p', { className: 'dim', textContent: 'Leave empty to use “all about sleezy.”' })),
+      heading('Announcement'), box(announce, el('p', { className: 'dim', textContent: 'Leave empty to hide it. A dismissed message stays hidden until you close the tab.' })),
+      btn('Save changes', async () => { admin(); await api('dashboard', { action: 'settings_save', tagline: tagline.input.value.trim(), announcement: announce.input.value.trim() }); await loadRemote(true); toast('Saved'); })];
+  },
+};
+function renderDashboard() {
+  if (!isAdmin()) return $('#dash-root').replaceChildren();
+  $('#dash-root').replaceChildren(
+    el('div', { className: 'head' }, el('div', {}, el('h1', { textContent: 'Dashboard' }), el('div', { className: 'label', textContent: (boss(me()) ? 'Owner access · ' : 'Above all access · ') + me().name })),
+      btn('Refresh', async () => { await loadRemote(true); renderDashboard(); toast('Refreshed'); }, 'btn ghost')),
+    el('div', { className: 'seg', style: 'width:max-content' }, ...TABS.map(t => btn(t, () => { tab = t; renderDashboard(); }, 'nav' + (t === tab ? ' on' : '')))),
+    ...panels[tab]());
+}
+
+const audio = new Audio(); let playing = '', ctx;
+async function play() {
+  const song = db.songs[prefs.track] || db.songs[0];
+  if (!prefs.music || !song) return audio.pause();
+  if (playing !== song.id) { audio.src = song.url || await fileUrl(song.id); playing = song.id; }
+  audio.volume = prefs.volume / 100; await audio.play().catch(() => {});
+}
+let armed = false;
+function armAutoplay() {
+  if (armed) return; armed = true;
+  const evs = ['pointerdown', 'keydown', 'touchstart'];
+  const go = () => { evs.forEach(e => removeEventListener(e, go, true)); armed = false; if (!prefs.musicOff && audio.paused) { prefs.music = true; play(); } };
+  evs.forEach(e => addEventListener(e, go, true));
+}
+async function autoplay() {
+  if (prefs.musicOff || !db.songs.length || !audio.paused) return;
+  prefs.music = true; await play();
+  if (audio.paused) armAutoplay();
+}
+audio.onloadedmetadata = () => { const sg = db.songs.find(x => x.id === playing); if (sg && !sg.seconds && isFinite(audio.duration)) sg.seconds = Math.round(audio.duration); };
+audio.onended = () => { prefs.track = (prefs.track + 1) % (db.songs.length || 1); savePrefs(); play(); };
+function click() {
+  if (!prefs.sfx) return;
+  ctx ||= new AudioContext(); if (ctx.state === 'suspended') ctx.resume();
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  const t = ctx.currentTime; o.frequency.value = 440; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.011 * prefs.volume / 100, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
+  o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .12);
+}
+let open = '';
+function popover(which) {
+  open = which; const p = $('#pop'); p.hidden = !which; $('#settings').classList.toggle('on', which === 'settings');
+  if (which === 'settings') {
+    const toggle = (label, key, after) => el('div', { className: 'line' }, label, el('button', { type: 'button', className: 'switch' + (prefs[key] ? ' on' : ''), ariaLabel: label, ariaPressed: String(!!prefs[key]),
+      onclick: () => { prefs[key] = !prefs[key]; if (key === 'music') prefs.musicOff = !prefs.music; savePrefs(); after?.(); popover('settings'); } }));
+    const number = el('small', { className: 'dim', textContent: prefs.volume });
+    const volume = el('input', { type: 'range', min: 0, max: 100, value: prefs.volume, ariaLabel: 'Volume', style: 'flex:1;min-width:0;accent-color:var(--text)' });
+    volume.oninput = () => { prefs.volume = +volume.value; number.textContent = volume.value; audio.volume = prefs.volume / 100; savePrefs(); };
+    const theme = el('div', { className: 'seg' }, ...['dark', 'light'].map(t => btn(t === 'dark' ? 'Dark' : 'Light', () => { prefs.theme = t; savePrefs(); applyTheme(); popover('settings'); }, 'nav' + (prefs.theme === t ? ' on' : ''))));
+    p.replaceChildren(el('div', { className: 'label', textContent: 'Settings' }), toggle('Music', 'music', play), el('div', { className: 'line' }, 'Volume', volume, number),
+      toggle('Sound effects', 'sfx'), el('div', { className: 'line' }, 'Theme', theme), el('div', { className: 'line' }, el('span', { className: 'label', textContent: 'Songs' })),
+      ...db.songs.map((s, i) => { const now = i === prefs.track && prefs.music && !audio.paused;
+        return el('button', { type: 'button', className: 'song' + (i === prefs.track ? ' on' : ''), onclick: () => {
+          if (now) { prefs.music = false; prefs.musicOff = true; audio.pause(); }
+          else { prefs.track = i; prefs.music = true; prefs.musicOff = false; play(); }
+          savePrefs(); setTimeout(() => popover('settings'), 60); } },
+        el('span', {}, now ? el('span', { className: 'eq' }, el('i'), el('i'), el('i')) : document.createTextNode(i + 1)),
+        el('span', {}, el('b', { textContent: s.title }), el('small', { textContent: 'slzy' })),
+        el('span', { className: 't', textContent: s.seconds ? Math.floor(s.seconds / 60) + ':' + String(Math.floor(s.seconds % 60)).padStart(2, '0') : '' })); }),
+      !db.songs.length && el('p', { className: 'dim', textContent: 'No songs yet. Add them in Dashboard > Songs.' }) || '');
+  }
+  if (which === 'account') {
+    const u = me(), go = (hash, t) => () => { if (t) tab = t; popover(''); if (location.hash === hash) route(); else location.hash = hash; };
+    p.replaceChildren(el('div', { className: 'label', textContent: 'Account' }),
+      el('div', { className: 'row', style: 'margin:10px 0 16px' }, avatar(u), el('div', {}, el('b', { className: 'name', textContent: u.name }), el('small', { className: 'dim', textContent: '@' + u.username }))),
+      el('div', { className: 'row' }, btn('Edit profile', () => { popover(''); editProfile(); }), isAdmin() && btn('Dashboard', go('#dashboard', 'Overview')),
+        isAdmin() && btn('Manage members', go('#dashboard', 'Members')), btn('Sign out', () => { db.me = null; write('slzy-tok', null); save(); popover(''); location.hash = 'home'; render(); }, 'btn ghost')));
+  }
+}
+
+function applyTheme() {
+  document.documentElement.dataset.theme = prefs.theme;
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = prefs.theme === 'light' ? '#e9ecef' : '#050505';
+  dispatchEvent(new Event('themechange'));
+}
+function route() {
+  let id = location.hash.slice(1) || 'home';
+  if (!document.querySelector('section#' + CSS.escape(id)) || (id === 'dashboard' && !isAdmin())) id = 'home';
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  document.querySelectorAll('a.nav').forEach(a => a.classList.toggle('on', a.hash === '#' + id));
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'slzy' && route.last !== 'slzy') dealIn();
+  route.last = id;
+  const on = $('#links a.on'); if (on) $('#links').scrollTo({ left: on.offsetLeft - $('#links').offsetLeft - 8, behavior: 'smooth' });
+}
+function render() {
+  renderDeck();
+  $('#stats').replaceChildren(...[['members', listed().length], ['uploads', db.archive.length], ['affiliations', db.settings.servers.length]].map(([l, n]) => el('div', {}, el('b', { textContent: n }), l)));
+  renderAffil();
+  $('#upload').hidden = !member();
+  $('#arc').replaceChildren(...db.archive.map(archiveCard));
+  if (!db.archive.length) $('#arc').append(el('p', { className: 'dim', textContent: 'The archive is empty.' }));
+  $('#dash-link').hidden = !isAdmin();
+  const a = $('#acct'), u = me();
+  a.style.backgroundImage = u?.avatar ? `url("${u.avatar}")` : ''; a.textContent = u?.avatar ? '' : u ? u.name[0].toUpperCase() : '👤';
+  a.title = a.ariaLabel = u ? 'Account' : 'Sign in with Discord';
+  let seen; try { seen = sessionStorage.getItem('slzy-dismissed'); } catch {}
+  $('#announce').hidden = !db.settings.announce || seen === db.settings.announce;
+  $('#announce span').textContent = db.settings.announce;
+  route();
+}
+
+const bgDraw = (() => {
+  const cv = $('#bg'), g = cv.getContext('2d');
+  const CELL = 24, CH = '0123456789x';
+  let W, H, cols, rows, grid = [], mx = -999, my = -999, t = 0;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const pick = () => CH[Math.random() * CH.length | 0];
+  function size() {
+    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL); grid = Array.from({ length: cols * rows }, pick);
+    g.font = '12px "JetBrains Mono", Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  }
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    const light = document.documentElement.dataset.theme === 'light';
+    for (let i = 0; i < 14; i++) grid[Math.random() * grid.length | 0] = pick();
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = c * CELL + CELL / 2, y = r * CELL + CELL / 2, d = Math.hypot(x - mx, y - my);
+      let a = .07 + Math.sin(c * .7 + r * .5 + t) * .015;
+      if (d < 170) a += (1 - d / 170) * .6;
+      g.fillStyle = light ? `rgba(20,22,26,${a * .85})` : `rgba(237,237,237,${a})`;
+      g.fillText(grid[r * cols + c], x, y);
+    }
+    t += .02;
+  }
+  addEventListener('resize', () => { size(); draw(); });
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+  addEventListener('themechange', draw);
+  size(); draw();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let last = 0; (function loop(ts) { if (ts - last > 45) { draw(); last = ts; } requestAnimationFrame(loop); })(0);
+  }
+  return draw;
+})();
+$('#settings').onclick = () => popover(open === 'settings' ? '' : 'settings');
+$('#acct').onclick = run(() => me() ? popover(open === 'account' ? '' : 'account') : signIn());
+$('#upload').onclick = uploadDialog;
+$('#announce button').onclick = () => { try { sessionStorage.setItem('slzy-dismissed', db.settings.announce); } catch {} $('#announce').hidden = true; };
+document.addEventListener('click', e => {
+  const path = e.composedPath();
+  if (open && !path.includes($('#pop')) && !path.includes($('#settings')) && !path.includes($('#acct'))) popover('');
+  if (path.some(n => n.matches?.('button,a'))) click();
+  if (prefs.music && audio.paused) play();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') popover(''); });
+addEventListener('hashchange', () => {
+  popover('');
+  const t = $('#page-transition'); t.classList.add('on');
+  setTimeout(() => { route(); scrollTo(0, 0); t.classList.remove('on'); }, entered ? 220 : 0);
+});
+
+if (matchMedia('(pointer: fine)').matches) {
+  const STAR = '<svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0-12C2-5 5-2 12 0 5 2 2 5 0 12-2 5-5 2-12 0-5-2-2-5 0-12Z"/></svg>';
+  const cur = el('div', { className: 'cur', innerHTML: STAR });
+  cur.style.opacity = 0; document.body.append(cur); document.body.classList.add('fine');
+  const HIT = 'a,button,input,textarea,select,label,summary,[role=button],.pc';
+
+  const host = () => { const d = $('dialog'); return d.open ? d : document.body; };
+  addEventListener('pointermove', e => {
+    const h = host(); if (cur.parentNode !== h) h.append(cur);
+    cur.style.opacity = 1; cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+    cur.classList.toggle('hit', !!e.target.closest?.(HIT));
+  });
+  addEventListener('pointerdown', e => {
+    cur.classList.add('down');
+    const p = el('div', { className: 'pulse' }); p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
+    host().append(p); setTimeout(() => p.remove(), 450);
+  });
+  addEventListener('pointerup', () => cur.classList.remove('down'));
+  addEventListener('pointercancel', () => cur.classList.remove('down'));
+  document.addEventListener('mouseleave', () => cur.style.opacity = 0);
+}
+
+let entered = false;
+const $$ = s => [...document.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ROLE_RANK = { owner: 0, above: 1, respected: 2, slzy: 3, pending: 4 };
+const LOW = ['Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'], SUITS = ['♦', '♠', '♥', '♣'];
+const deckState = { order: [], up: new Set(), sel: '', busy: false, dirty: false, shuffled: false };
+
+function flick(v = 1) {
+  if (!prefs.sfx) return;
+  try {
+    ctx ||= new AudioContext(); if (ctx.state === 'suspended') ctx.resume();
+    const len = ctx.sampleRate * .035 | 0, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1500 + Math.random() * 900; f.Q.value = .7; g.gain.value = .12 * v * prefs.volume / 100;
+    s.connect(f).connect(g).connect(ctx.destination); s.start();
+  } catch {}
+}
+
+function deckUsers() {
+  const list = db.users.filter(u => u.role in ROLE_RANK).sort((a, b) => ROLE_RANK[a.role] - ROLE_RANK[b.role]);
+  const byId = new Map(list.map(u => [u.id, u]));
+  const face = new Map(), seen = {};
+  list.forEach(u => {
+    const i = seen[u.role] = (seen[u.role] ?? -1) + 1;
+    face.set(u.id, u.role === 'owner' ? { r: '★', s: '♛' } : u.role === 'above' ? { r: 'A', s: SUITS[i % 4] }
+      : u.role === 'respected' ? { r: 'K', s: SUITS[i % 4] } : { r: LOW[i % LOW.length], s: SUITS[(i + (i / LOW.length | 0)) % 4] });
+  });
+  if (!deckState.shuffled) deckState.order = list.map(u => u.id);
+  else {
+    const kept = deckState.order.filter(id => byId.has(id));
+    deckState.order = [...kept, ...list.map(u => u.id).filter(id => !kept.includes(id))];
+  }
+  return { users: deckState.order.map(id => byId.get(id)), face };
+}
+
+function cardEl(u, i, face) {
+  const up = deckState.up.has(u.id), role = ROLE_RANK[u.role];
+  const idx = pos => el('span', { className: 'idx ' + pos }, el('b', { textContent: face.r }), el('i', { textContent: face.s }));
+  const photo = pic(u), img = el('span', { className: 'pc-img', textContent: photo ? '' : (u.name || '?')[0].toUpperCase() });
+  if (photo) img.style.backgroundImage = `url("${photo}")`;
+  else if (u.banner) img.style.backgroundImage = `url("${u.banner}")`;
+  const back = el('span', { className: 'pc-b' }, idx('tl'), idx('br'), el('span', { className: 'mark', textContent: 'slzy' }));
+  back.insertAdjacentHTML('beforeend', '<svg class="star" viewBox="-12 -12 24 24"><path d="M0-12C2-5 5-2 12 0 5 2 2 5 0 12-2 5-5 2-12 0-5-2-2-5 0-12Z"/></svg>');
+  const front = el('span', { className: 'pc-f' }, img, idx('tl'), el('span', { className: 'dot r' + role }),
+    el('span', { className: 'pc-name' }, el('b', { textContent: u.name }), el('small', { textContent: LABEL[u.role] })),
+    el('button', { type: 'button', className: 'pc-view', title: 'Open profile', ariaLabel: 'Open ' + u.name + ' profile', textContent: '↗' }));
+  const c = el('div', { className: 'pc' + (up ? ' up' : '') + (deckState.sel === u.id && up ? ' sel' : ''), tabIndex: 0, ariaPressed: String(up), ariaLabel: up ? u.name : 'Hidden card, press to flip' },
+    el('span', { className: 'pc-in' }, back, front));
+  c.setAttribute('role', 'button'); c.dataset.id = u.id; c.style.setProperty('--i', i);
+  return c;
+}
+
+function renderDeck() {
+  if (deckState.busy) { deckState.dirty = true; return; }
+  const deck = $('#deck'), { users, face } = deckUsers();
+  deck.style.setProperty('--n', Math.max(users.length, 1));
+  deck.replaceChildren(...users.map((u, i) => cardEl(u, i, face.get(u.id))));
+  if (!users.length) deck.append(el('p', { className: 'deck-empty', textContent: 'No one here yet.' }));
+  $('#cof-count').textContent = users.length + (users.length === 1 ? ' card' : ' cards') + ' · click to flip';
+  $('#flip-all').disabled = $('#shuffle').disabled = !users.length;
+}
+function dealIn() {
+  const deck = $('#deck'); deck.classList.remove('deal'); void deck.offsetWidth; deck.classList.add('deal');
+  setTimeout(() => deck.classList.remove('deal'), 1600);
+}
+function setUp(c, up) {
+  c.classList.toggle('up', up); c.ariaPressed = String(up);
+  up ? deckState.up.add(c.dataset.id) : deckState.up.delete(c.dataset.id);
+}
+function flipOne(c) {
+  const up = !c.classList.contains('up');
+  setUp(c, up); deckState.sel = up ? c.dataset.id : '';
+  $$('.pc').forEach(x => x.classList.toggle('sel', up && x === c));
+  flick();
+}
+function flipAll() {
+  if (deckState.busy) return;
+  const cards = $$('#deck .pc'), goUp = cards.some(c => !c.classList.contains('up'));
+  deckState.sel = ''; cards.forEach(c => c.classList.remove('sel'));
+  cards.forEach((c, i) => setTimeout(() => { setUp(c, goUp); flick(.5); }, i * 55));
+}
+
+async function shuffleDeck() {
+  const deck = $('#deck'); if (deckState.busy) return;
+  const cards = $$('#deck .pc');
+  if (cards.length < 2) return toast('You need at least 2 cards to shuffle.');
+  deckState.busy = true; $('#shuffle').disabled = $('#flip-all').disabled = true;
+  const anims = [];
+  try {
+    const wasUp = cards.some(c => c.classList.contains('up'));
+    cards.forEach(c => { setUp(c, false); c.classList.remove('sel'); }); deckState.sel = '';
+
+    const before = cards.map(c => c.dataset.id), next = before.slice();
+    for (let i = next.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [next[i], next[j]] = [next[j], next[i]]; }
+    if (next.every((id, i) => id === before[i])) next.push(next.shift());
+    const byId = new Map(cards.map(c => [c.dataset.id, c]));
+    if (reduced()) { next.forEach(id => deck.append(byId.get(id))); deckState.order = next; deckState.shuffled = true; return; }
+    if (wasUp) await sleep(620);
+
+    const R = cards.map(c => c.getBoundingClientRect()), top = Math.min(...R.map(r => r.top)), bottom = Math.max(...R.map(r => r.bottom));
+    const dr = deck.getBoundingClientRect(), cx = dr.left + dr.width / 2, cy = (top + bottom) / 2;
+    const d = R.map(r => ({ dx: cx - (r.left + r.width / 2), dy: cy - (r.top + r.height / 2) }));
+    const T = (i, x = 0, y = 0, rot = 0) => `translate(${d[i].dx + x}px, ${d[i].dy + y}px) rotate(${rot}deg)`;
+    const cur = cards.map(() => 'none');
+    const go = (i, to, ms, delay = 0, easing = 'cubic-bezier(.45,0,.2,1)') => {
+      const a = cards[i].animate([{ transform: cur[i] }, { transform: to }], { duration: ms, delay, easing, fill: 'both' });
+      cur[i] = to; anims.push(a); return a.finished;
+    };
+
+    await Promise.all(cards.map((c, i) => { c.style.zIndex = i + 1; return go(i, T(i, rnd(-3, 3), rnd(-3, 3), rnd(-5, 5)), 460, i * 16); }));
+
+    let stack = cards.map((_, i) => i);
+    for (let pass = 0; pass < 2; pass++) {
+      const half = stack.length >> 1, A = stack.slice(0, half), B = stack.slice(half), reach = R[0].width * .85;
+      await Promise.all([...A.map(i => go(i, T(i, -reach, -10, -9), 300)), ...B.map(i => go(i, T(i, reach, -10, 9), 300))]);
+      const a = A.slice(), b = B.slice(), merged = [];
+      while (a.length || b.length) {
+        const src = a.length && (!b.length || Math.random() < .5) ? a : b;
+        merged.push(...src.splice(0, Math.min(src.length, 1 + (Math.random() * 2 | 0))));
+      }
+      await Promise.all(merged.map((i, k) => {
+        setTimeout(() => { cards[i].style.zIndex = 100 * (pass + 1) + k; flick(.7); }, k * 36);
+        return go(i, T(i, rnd(-3, 3), rnd(-3, 3), rnd(-4, 4)), 230, k * 36, 'ease-in');
+      }));
+      stack = merged; await sleep(80);
+    }
+
+    anims.splice(0).forEach(a => a.cancel());
+    next.forEach(id => deck.append(byId.get(id)));
+    cards.forEach(c => c.style.zIndex = '');
+    const dealt = next.map((id, j) => {
+      const c = byId.get(id), r = c.getBoundingClientRect();
+      c.style.zIndex = next.length - j;
+      const a = c.animate([{ transform: `translate(${cx - (r.left + r.width / 2)}px, ${cy - (r.top + r.height / 2)}px) rotate(${rnd(-6, 6)}deg)` }, { transform: 'none' }],
+        { duration: 640, delay: 60 + j * 60, easing: 'cubic-bezier(.2,.85,.25,1)', fill: 'both' });
+      setTimeout(() => flick(.8), 60 + j * 60 + 80);
+      return a.finished.then(() => { a.cancel(); c.style.zIndex = ''; });
+    });
+    await Promise.all(dealt);
+    deckState.order = next; deckState.shuffled = true;
+  } finally {
+    anims.forEach(a => a.cancel()); cards.forEach(c => c.style.zIndex = '');
+    deckState.busy = false; $('#shuffle').disabled = $('#flip-all').disabled = false;
+    if (deckState.dirty) { deckState.dirty = false; renderDeck(); }
+  }
+}
+$('#deck').addEventListener('click', e => {
+  if (deckState.busy) return;
+  const c = e.target.closest('.pc'); if (!c) return;
+  if (e.target.closest('.pc-view')) { const u = db.users.find(x => x.id === c.dataset.id); if (u) showProfile(u); return; }
+  flipOne(c);
+});
+$('#deck').addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('pc')) { e.preventDefault(); if (!deckState.busy) flipOne(e.target); }
+});
+$('#flip-all').onclick = flipAll;
+$('#shuffle').onclick = run(shuffleDeck);
+
+(() => {
+  const rail = $('#srail'), box = $('#srail-ticks'), top = $('#srail-top'), N = 24, ticks = [];
+  let hov = -1, drag = false;
+  for (let i = 0; i < N; i++) { const t = document.createElement('i'); box.append(t); ticks.push(t); }
+  const maxS = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  function paintRail() {
+    const m = maxS(), idx = m ? Math.round(scrollY / m * (N - 1)) : 0;
+    rail.classList.toggle('on', entered && m > 40);
+    ticks.forEach((t, i) => {
+      const dist = Math.abs(i - idx), h = hov < 0 ? 9 : Math.abs(i - hov);
+      t.className = (dist === 0 ? 'a' : dist === 1 ? 'n1' : dist === 2 ? 'n2' : '') + (hov >= 0 ? (h === 0 ? ' h0' : h === 1 ? ' h1' : '') : '');
+    });
+  }
+  const idxAt = y => { const r = box.getBoundingClientRect(); return Math.max(0, Math.min(N - 1, Math.floor((y - r.top) / r.height * N))); };
+  const seek = y => scrollTo({ top: maxS() * idxAt(y) / (N - 1), behavior: drag ? 'auto' : 'smooth' });
+  box.addEventListener('pointerdown', e => { drag = true; box.setPointerCapture(e.pointerId); seek(e.clientY); });
+  box.addEventListener('pointermove', e => { hov = idxAt(e.clientY); if (drag) seek(e.clientY); paintRail(); });
+  box.addEventListener('pointerup', () => drag = false);
+  box.addEventListener('pointercancel', () => drag = false);
+  box.addEventListener('pointerleave', () => { if (!drag) { hov = -1; paintRail(); } });
+  top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  addEventListener('scroll', paintRail, { passive: true }); addEventListener('resize', paintRail);
+  addEventListener('hashchange', () => setTimeout(paintRail, 300));
+  setInterval(paintRail, 600); paintRail();
+})();
+
+const intro = $('#intro');
+function enter() {
+  if (entered) return; entered = true;
+  intro.classList.add('gone'); click();
+  if (!prefs.musicOff) { prefs.music = true; savePrefs(); play(); }
+}
+intro.addEventListener('pointerdown', enter);
+addEventListener('keydown', e => { if (!entered && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); enter(); } });
+
+const invites = {};
+const inviteCode = url => (/(?:discord\.gg|discord(?:app)?\.com\/invite)\/([\w-]+)/i.exec(url || '') || [])[1];
+async function loadInvite(code) {
+  if (code in invites) return;
+  invites[code] = null;
+  try {
+    const r = await fetch('https://discord.com/api/v9/invites/' + code + '?with_counts=true');
+    if (!r.ok) return;
+    invites[code] = await r.json(); renderAffil();
+  } catch {}
+}
+function renderAffil() {
+  const list = db.settings.servers, cdn = 'https://cdn.discordapp.com/';
+  $('#aff-ticker').hidden = !list.length;
+  const names = list.map(s => s.name); let group = [];
+  while (names.length && group.length < 8) group.push(...names);
+  const half = () => group.map(n => el('span', { className: 'tick-item', textContent: n }));
+  $('#aff-track').replaceChildren(...half(), ...half());
+  $('#server-list').replaceChildren(...list.map(s => {
+    const code = inviteCode(s.url); if (code) loadInvite(code);
+    const inv = code && invites[code], g = inv?.guild || {};
+    const banner = s.banner || (g.banner && `${cdn}banners/${g.id}/${g.banner}.png?size=600`) || (g.splash && `${cdn}splashes/${g.id}/${g.splash}.png?size=600`);
+    const icon = s.icon || (g.icon && `${cdn}icons/${g.id}/${g.icon}.png?size=128`);
+    const bg = el('span', { className: 'door-bg' }); if (banner) bg.style.backgroundImage = `url("${banner}")`;
+    const ic = el('span', { className: 'door-icon', textContent: icon ? '' : (s.name || '?')[0] }); if (icon) ic.style.backgroundImage = `url("${icon}")`;
+    const fmt = n => Number(n).toLocaleString();
+    const meta = inv?.approximate_member_count ? el('span', { className: 'door-meta' }, el('i'), fmt(inv.approximate_presence_count) + ' online · ' + fmt(inv.approximate_member_count) + ' members')
+      : el('span', { className: 'door-meta', textContent: 'affiliate' });
+    return el('a', { className: 'door', href: s.url, target: '_blank', rel: 'noopener noreferrer' }, bg, ic,
+      el('b', { className: 'door-name', textContent: s.name }), meta, el('span', { className: 'door-join', textContent: 'Join ↗' }),
+      el('span', { className: 'door-mark', textContent: (s.name || '').toLowerCase().replace(/\s*#.*$/, '') }));
+  }));
+  if (!list.length) $('#server-list').append(el('p', { className: 'dim', textContent: 'No affiliations yet.' }));
+}
+
+const validId = id => /^\d{17,20}$/.test(id || '');
+function defaultAvatar(id) { try { return `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(id) >> 22n) % 6n)}.png`; } catch { return ''; } }
+const pic = u => u?.avatar || (validId(u?.discordId) ? defaultAvatar(u.discordId) : '');
+async function discordProfile(id) {
+  const get = async url => { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const cdn = (kind, hash, size) => hash ? `https://cdn.discordapp.com/${kind}/${id}/${hash}.${hash.startsWith('a_') ? 'gif' : 'png'}?size=${size}` : '';
+  try {
+    const d = await get('https://discordlookup.mesalytic.moe/v1/user/' + id);
+    if (d.username) return { username: d.username, name: d.global_name || d.username, avatar: d.avatar?.link || cdn('avatars', d.avatar?.id, 256), banner: d.banner?.link || '' };
+  } catch {}
+  try {
+    const d = (await get('https://dcdn.dstn.to/profile/' + id)).user;
+    if (d?.username) return { username: d.username, name: d.global_name || d.username, avatar: cdn('avatars', d.avatar, 256), banner: cdn('banners', d.banner, 600) };
+  } catch {}
+  return null;
+}
+const synced = new Set();
+async function syncDiscord(u) {
+  if (!validId(u.discordId) || synced.has(u.id)) return;
+  synced.add(u.id);
+  const p = await discordProfile(u.discordId); if (!p) return;
+  let changed = false; const set = (k, v) => { if (v && u[k] !== v) { u[k] = v; changed = true; } };
+
+  if (!u.name || u.name === 'New member' || u.autoName) { set('name', p.name); u.autoName = true; }
+  if (!u.username || u.username === u.discordId || u.autoName) set('username', p.username);
+  if (!u.avatar || u.autoAvatar) { set('avatar', p.avatar); if (p.avatar) u.autoAvatar = true; }
+  if (!u.banner || u.autoBanner) { set('banner', p.banner); if (p.banner) u.autoBanner = true; }
+  if (changed) { save(); render(); }
+}
+async function syncAll() { for (const u of [...db.users]) await syncDiscord(u); }
+
+let tick = 0;
+setInterval(() => { const t = db.settings.tagline; $('#tw').textContent = t.slice(0, Math.min(t.length, ++tick % (t.length + 30))); }, 90);
+applyTheme();
+autoplay();
+run(finishSignIn)().then(() => { render(); return loadRemote(); }).then(() => syncAll());
+</script>
+</body>
+</html>
